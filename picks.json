@@ -1,0 +1,41 @@
+{
+ "updated": "2026-12-09T16:30:00-04:00",
+ "date": "2026-12-09",
+ "sources": [
+  "MasterBets"
+ ],
+ "items": [
+  {
+   "sport": "beisbol",
+   "league": "LVBP",
+   "time": "7:00 PM",
+   "a": {
+    "n": "Caracas",
+    "s": "CCS",
+    "p": 67
+   },
+   "b": {
+    "n": "Anzoátegui",
+    "s": "ANZ",
+    "p": 33
+   },
+   "note": "Cuota del favorito 1.50 (MasterBets); probabilidad aproximada sin margen de la casa",
+   "srcUrl": "https://blog.masterbets365.com/caribes-vs-leones-pronostico-lvbp-2026-2027-analisis-9-de-diciembre-cuotas-juego-de-beisbol-apuestas/"
+  },
+  {
+   "sport": "beisbol",
+   "league": "LVBP",
+   "time": "7:00 PM",
+   "a": {
+    "n": "Lara",
+    "s": "LAR",
+    "p": null
+   },
+   "b": {
+    "n": "Aragua",
+    "s": "ARA",
+    "p": null
+   }
+  }
+ ]
+}

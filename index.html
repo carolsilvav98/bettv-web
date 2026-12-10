@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BET TV</title>
+<meta name="claude:search" content="Página web de un canal deportivo con la señal en vivo, la guía del día, pronósticos de los partidos, noticias deportivas reales que se actualizan dos veces al día y una página por cada programa. Diseño oscuro en azules de estadio de noche con letra condensada. Similar a la portada de un canal de TV deportivo.">
+<meta name="description" content="BET TV: señal en vivo, pronósticos, noticias deportivas y programas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Concepto: la página baja por la escala azul de la marca, como una noche de estadio:
+   medianoche (señal) → cobalto (programas) → hielo (noticias). El video 16:9 es el protagonista. */
+:root{
+  color-scheme:dark;
+  --midnight:#050d2b; --night:#0a1a4a; --cobalt:#0f3fae; --azure:#2a7fe0; --sky:#58b4f1; --ice:#e8f3fc;
+  --white:#fff; --ink:#071538;
+  --line:rgba(150,205,255,.16); --panel:rgba(120,180,255,.07); --muted:#a9c3e6; --muted-ink:#47608c;
+  --live:#ff4b5c;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gutter-l:max(16px,env(safe-area-inset-left,0px)); --gutter-r:max(16px,env(safe-area-inset-right,0px));
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--midnight);color:var(--white);font:400 16px/1.5 var(--body);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:4px}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:800;line-height:1;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1400px;margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+@media(min-width:720px){:root{--gutter-l:max(32px,env(safe-area-inset-left,0px));--gutter-r:max(32px,env(safe-area-inset-right,0px))}}
+
+/* Aviso de modelo */
+.demo{background:var(--sky);color:var(--ink);font-size:13px;font-weight:600;text-align:center;padding-block:5px}
+
+/* Cabecera */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(5,13,43,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:68px}
+.brand{display:flex;align-items:center;gap:8px;flex:none}
+.brand img{height:34px;width:auto}
+.brand img.w{height:28px;filter:brightness(0) invert(1)}
+.brand-txt{font:900 30px/1 var(--display);letter-spacing:.01em}.brand-txt i{color:var(--sky);font-style:normal}
+.nav{display:flex;gap:26px;font-weight:600;font-size:15px;flex:1;min-width:0}
+.nav a{color:var(--muted);padding-block:6px;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover,.nav a.on{color:var(--white);border-color:var(--sky)}
+.nav .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--live);margin-right:7px;vertical-align:1px}
+.login{flex:none;background:var(--white);color:var(--ink);font-weight:700;font-size:14px;padding:9px 20px;border-radius:999px}
+.login:hover{background:var(--sky)}
+@media(max-width:760px){
+  .top .wrap{flex-wrap:wrap;height:auto;gap:4px 16px;padding-block:10px 4px}
+  .brand{order:1;margin-right:auto}.login{order:2;padding:7px 16px}
+  .nav{order:3;flex:0 0 100%;overflow-x:auto;gap:22px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+}
+
+/* Encabezado de sección */
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(30px,3.4vw,42px);text-transform:uppercase;letter-spacing:.01em}
+.sec-h small{display:block;font:500 14px/1.3 var(--body);color:var(--muted);margin-top:6px}
+.picks .sec-h{align-items:center}
+.picks .sec-h h2{font-size:clamp(26px,2.6vw,34px)}
+.picks .sec-h small{display:inline-block;margin:0 0 0 12px;text-transform:none;letter-spacing:0;vertical-align:.12em}
+@media(max-width:620px){.picks .sec-h small{display:block;margin:5px 0 0}}
+
+/* Pronósticos */
+.picks{padding-block:16px 14px;scroll-margin-top:80px}
+.chips{display:flex;gap:6px}
+.chip{font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip:hover{color:var(--white)}
+.chip[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:var(--ink)}
+.pick-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(232px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:14px;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--cobalt) transparent}
+.pick{scroll-snap-align:start;background:linear-gradient(160deg,rgba(42,127,224,.2),rgba(15,63,174,.08));border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px;display:grid;gap:8px;min-width:0}
+.pick:hover{border-color:rgba(150,205,255,.45)}
+.pick-note{font-size:12px;color:var(--muted);margin-top:6px}
+.pick .nodds{font-size:13px;color:var(--muted)}
+.team.draw{font-weight:500;color:var(--muted)}
+.pick-top{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.03em;gap:8px}
+.pick-top b{color:var(--white);font-weight:700}
+.team{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:9px;font-weight:600;font-size:15px}
+.team .pct{font:800 21px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--muted)}
+.team.fav .pct{color:var(--sky)}
+.crest{width:26px;height:26px;object-fit:contain;display:grid;place-items:center}
+.crest-txt{border-radius:50%;background:var(--cobalt);font:800 11px/1 var(--display);letter-spacing:.02em}
+.teams{display:grid;gap:5px}
+.bar{height:5px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sky);border-radius:3px}
+.verdict{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.verdict b{color:var(--white)}
+.conf{display:inline-flex;gap:3px}
+.conf i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.22)}
+.conf i.y{background:var(--sky)}
+
+/* Señal en vivo */
+.live{padding-block:6px 44px;scroll-margin-top:80px}
+.live-grid{display:grid;grid-template-columns:min(calc((100vh - 376px)*16/9),calc(100% - 336px)) minmax(320px,1fr);gap:16px}
+@media(max-width:1020px){.live-grid{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;aspect-ratio:16/9;width:100%;max-width:100%;background:var(--midnight);border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 26px 70px -30px rgba(42,127,224,.75);container-type:inline-size}
+.stage:fullscreen{border-radius:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.st-top{position:absolute;top:3.2cqw;left:3.2cqw;right:3.2cqw;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.tag-live{display:inline-flex;align-items:center;gap:7px;background:var(--live);font-size:clamp(11px,1.15cqw,14px);font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:4px}
+.tag-live i{width:7px;height:7px;background:#fff;border-radius:50%;animation:pulse 1.4s infinite}
+.tag-live.rep{background:var(--cobalt)}.tag-live.rep i{display:none}
+@keyframes pulse{50%{opacity:.3}}
+.st-mark{height:clamp(20px,3.4cqw,40px);width:auto;opacity:.85;filter:brightness(0) invert(1)}
+.lower{position:absolute;left:3.2cqw;bottom:calc(5.4cqw + 40px);max-width:70%;pointer-events:none}
+.lower span{display:block;font-size:clamp(11px,1.4cqw,16px);font-weight:600;color:var(--sky);letter-spacing:.03em;margin-bottom:.3em}
+.lower strong{display:block;font:900 clamp(30px,8.2cqw,104px)/.9 var(--display);text-transform:uppercase;text-shadow:0 3px 30px rgba(5,13,43,.8)}
+.lower.long strong{font-size:clamp(24px,5.4cqw,70px)}
+.lower em{display:block;font-style:normal;font-size:clamp(12px,1.55cqw,18px);margin-top:.5em;text-shadow:0 1px 8px rgba(5,13,43,.9)}
+.ctrl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:6px;padding:26px 1.8cqw 8px;background:linear-gradient(transparent,rgba(5,13,43,.85))}
+.ic{width:34px;height:34px;display:grid;place-items:center;border-radius:6px;flex:none}
+.ic:hover{background:rgba(255,255,255,.14)}
+.ic svg{width:18px;height:18px;fill:currentColor}
+.track{flex:1;height:4px;background:rgba(255,255,255,.25);border-radius:2px;position:relative;min-width:20px}
+.track i{position:absolute;inset:0;background:var(--live);border-radius:2px}
+.q{font-size:12px;font-weight:700;color:var(--muted);padding-inline:6px}
+@media(max-width:480px){.q{display:none}.lower em{display:none}}
+
+.now{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.kick{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;z-index:5}
+.sig{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px}
+.sig button{font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;color:var(--muted)}
+.sig button:hover{color:var(--white)}
+.sig button[aria-pressed="true"]{background:var(--sky);color:var(--ink)}
+.now h1{font-size:clamp(26px,3vw,34px);text-transform:uppercase}
+.now p{color:var(--muted);font-size:15px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--azure);font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px}
+.btn:hover{background:var(--sky);color:var(--ink)}
+
+/* Guía del día, mide lo mismo que el video */
+.guide{position:relative;min-height:320px}
+.guide-in{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+@media(min-width:1021px){.guide-in{position:absolute;inset:0 0 auto 0;height:var(--stage-h,100%)}}
+.guide h2{font-size:22px;text-transform:uppercase;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+.guide h2 small{font:500 13px var(--body);text-transform:none;color:var(--muted);margin-left:6px}
+.slots{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:var(--cobalt) transparent}
+.slot{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:start}
+.slot:hover{background:var(--panel)}
+.slot time{font:700 13px/1.4 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--sky)}
+.slot{cursor:pointer;grid-template-columns:84px 1fr}
+.slot .ph{width:84px;aspect-ratio:4/3;border-radius:6px;overflow:hidden;position:relative}
+.slot .ph svg,.slot .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot b{font-size:14.5px}
+.slot b{display:block;font-weight:700;font-size:15px;line-height:1.3}
+.slot span{font-size:13px;color:var(--muted)}
+.slot.past{opacity:.55}
+.slot.on{background:linear-gradient(90deg,rgba(42,127,224,.35),rgba(42,127,224,.08))}
+.slot.on time{color:var(--white)}
+.slot.on span{color:var(--sky);font-weight:600}
+
+/* Noticias */
+.news{background:var(--ice);color:var(--ink);padding-block:52px 56px;scroll-margin-top:68px}
+.news .sec-h small{color:var(--muted-ink);text-transform:none;letter-spacing:0}
+.news-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;margin-top:24px}
+@media(max-width:860px){.news-grid{grid-template-columns:minmax(0,1fr)}}
+.lead-art{aspect-ratio:16/9;border-radius:10px;overflow:hidden;position:relative;background:var(--cobalt)}
+.lead-art svg{position:absolute;inset:0;width:100%;height:100%}
+.lead h3{font-size:clamp(30px,3.2vw,42px);margin-top:14px}
+.lead p{margin-top:8px;color:var(--muted-ink);max-width:62ch}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--cobalt)}
+.kicker span{color:var(--muted-ink);font-weight:500;letter-spacing:0;text-transform:none;margin-left:6px}
+.lead .kicker{display:block;margin-top:14px}.lead h3{margin-top:4px}
+.feed{list-style:none;margin:0;padding:0;display:grid;align-content:start}
+.feed li{padding-block:15px;border-bottom:1px solid rgba(15,63,174,.17)}
+.feed li:first-child{padding-top:0}
+.feed h3{font-size:24px;line-height:1.08;margin-top:3px;font-weight:700}
+.feed a:hover h3,.lead a:hover h3{color:var(--cobalt)}
+
+.news .chip{border-color:rgba(15,63,174,.25);color:var(--muted-ink);background:#fff;min-height:36px}
+.news .chip:hover{color:var(--ink)}
+.news .chip[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.nchips{flex-wrap:wrap}
+.lead a,.feed a{display:block;cursor:pointer}
+.feed .src,.lead .src{display:block;font-size:13px;color:var(--muted-ink);margin-top:6px}
+.empty{color:var(--muted-ink)}
+.reader{position:fixed;inset:0;z-index:60;background:rgba(5,13,43,.82);overflow-y:auto;padding:clamp(0px,4vw,48px) 12px}
+.reader article{position:relative;max-width:760px;margin:0 auto;background:var(--ice);color:var(--ink);border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.reader .lead-art{border-radius:0;aspect-ratio:21/9}
+.reader .in{padding:22px clamp(18px,4vw,40px) 32px}
+.reader h2{font-size:clamp(32px,4.4vw,48px);margin:6px 0 12px}
+.reader .sum{font-size:19px;color:var(--muted-ink);margin-bottom:18px}
+.reader .in p{font-size:17px;line-height:1.65;margin-bottom:14px}
+.reader .cred{margin-top:20px;padding-top:16px;border-top:1px solid rgba(15,63,174,.17);font-size:14px;color:var(--muted-ink)}
+.reader .cred a{color:var(--cobalt);font-weight:700}
+.rx{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:rgba(5,13,43,.8);color:#fff;font-size:24px;z-index:2}
+
+/* Programas */
+.shows{background:linear-gradient(180deg,var(--cobalt),var(--night) 88%);padding-block:52px 60px;scroll-margin-top:68px}
+.shows .sec-h small{color:#cfe3fa}
+.show-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.card{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;isolation:isolate;box-shadow:0 0 0 1px var(--line);transition:box-shadow .15s}
+.card svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(5,13,43,.82))}
+.card:hover{box-shadow:0 0 0 2px var(--sky)}
+.card svg{transition:transform .35s}
+.card:hover svg{transform:scale(1.04)}
+.card h3{font-size:clamp(26px,2.7vw,36px);text-transform:uppercase}
+.card span{font-size:13px;color:#d4e6fb;font-weight:500}
+.card .tag-live{position:absolute;top:12px;left:12px;font-size:11px}
+.card.big{grid-column:span 2;aspect-ratio:auto;padding:22px}
+.card.big h3{font-size:clamp(40px,5.4vw,76px);line-height:.92}
+.card.big span{font-size:16px}
+@media(max-width:860px){
+  .show-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card.big{aspect-ratio:16/9}
+  #show-grid .card:last-child{grid-column:1/-1;aspect-ratio:32/9}
+}
+@media(max-width:480px){
+  .card.big{grid-column:1/-1;padding:16px}
+  .show-grid{grid-template-columns:minmax(0,1fr)}
+  #show-grid .card:last-child{aspect-ratio:16/9}
+}
+
+/* Página de programa */
+.show-page{padding-block:20px 56px}
+.back{display:inline-block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:12px}
+.back:hover{color:var(--white)}
+.sp-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px}
+@media(max-width:1020px){.sp-grid{grid-template-columns:minmax(0,1fr)}}
+.sp-info h1{font-size:clamp(44px,5vw,68px);font-weight:900;text-transform:uppercase;line-height:.92}
+.sp-info .tagline{color:var(--sky);font-weight:600;margin-top:8px}
+.sp-info p.desc{color:var(--muted);margin-top:12px}
+.facts{margin:16px 0;display:grid;gap:0}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding-block:9px;border-top:1px solid var(--line);font-size:14px}
+.facts dt{color:var(--muted)}.facts dd{margin:0;font-weight:600;text-align:right}
+.eps{margin-top:40px}
+.ep-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:900px){.ep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ep{text-align:left;display:block;min-width:0}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.thumb u{position:absolute;right:7px;bottom:7px;background:rgba(5,13,43,.85);font-size:12px;font-weight:600;padding:1px 6px;border-radius:3px;text-decoration:none;font-variant-numeric:tabular-nums}
+.ep:hover .thumb,.ep[aria-current="true"] .thumb{box-shadow:0 0 0 2px var(--sky)}
+.ep b{display:block;margin-top:8px;font-size:15px;line-height:1.3}
+.ep small{color:var(--muted);font-size:13px}
+.more{margin-top:44px}
+.more .show-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+
+/* Pie */
+.foot{background:var(--midnight);border-top:1px solid var(--line);padding-block:26px;font-size:13px;color:var(--muted)}
+.foot .wrap{display:flex;justify-content:space-between;gap:10px 32px;flex-wrap:wrap}
+.foot p{max-width:70ch}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--white);color:var(--ink);font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;z-index:50;max-width:calc(100vw - 32px);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+@media(prefers-reduced-motion:reduce){.tag-live i{animation:none}.card svg{transition:none}}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="BET TV, inicio">
+      <img src="icon.png" alt=""><img class="w" src="wordmark.png" alt="BET TV">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#en-vivo"><i class="dot"></i>En vivo</a>
+      <a href="#pronosticos">Pronósticos</a>
+      <a href="#noticias">Noticias</a>
+      <a href="#programas">Programas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="picks wrap" id="pronosticos" aria-labelledby="t-picks">
+    <div class="sec-h">
+      <h2 id="t-picks">Pronósticos de hoy <small id="picks-date">Hora de Venezuela</small></h2>
+      <div class="chips" id="pchips" role="group" aria-label="Filtrar por deporte"></div>
+    </div>
+    <div class="pick-row" id="pick-row" tabindex="0" aria-label="Pronósticos de los partidos del día"></div>
+    <p class="pick-note" id="pick-note"></p>
+  </section>
+
+  <section class="live wrap" id="en-vivo" aria-label="Señal en vivo">
+    <div class="live-grid">
+      <div>
+        <div id="home-stage"></div>
+        <div class="now">
+          <div>
+            <h1>BET TV en vivo</h1>
+            <p>Nuestra señal en directo, con la programación del día. ¿No carga? <a href="https://kick.com/bettvstreaming" target="_blank" rel="noopener" style="color:var(--sky);font-weight:600">Ábrela en Kick ↗</a></p>
+          </div>
+          <div class="sig" role="group" aria-label="Fuente del video">
+            <button type="button" id="sig-real" aria-pressed="true">Señal real</button>
+            <button type="button" id="sig-demo" aria-pressed="false">Animación</button>
+          </div>
+        </div>
+      </div>
+      <aside class="guide" aria-labelledby="t-guide">
+        <div class="guide-in">
+          <h2 id="t-guide">Hoy en BET TV <small>Últimas noticias</small></h2>
+          <ol class="slots" id="slots"></ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="news" id="noticias" aria-labelledby="t-news">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="t-news">Noticias del día <small id="news-upd">Cargando noticias…</small></h2>
+        <div class="chips nchips" id="nchips" role="group" aria-label="Filtrar noticias por deporte"></div></div>
+      <div class="news-grid">
+        <article class="lead" id="lead"></article>
+        <ul class="feed" id="feed"></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Noticia" hidden>
+    <article><button class="rx" id="rclose" type="button" aria-label="Cerrar">×</button><div id="rbody"></div></article>
+  </div>
+
+  <section class="shows" id="programas" aria-labelledby="t-shows">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="t-shows">Nuestros programas <small>Elige uno y entra directo a su página</small></h2></div>
+      <div class="show-grid" id="show-grid"></div>
+    </div>
+  </section>
+</main>
+
+<main id="show" hidden></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Los pronósticos son análisis deportivo y no garantizan ningún resultado. Contenido para mayores de 18 años.</p>
+    <p>Fotos: <a href="https://pixabay.com" target="_blank" rel="noopener" style="text-decoration:underline">Pixabay</a> · BET TV 2026</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+const LOGO='wordmark.png';
+const crest=id=>`https://media.api-sports.io/baseball/teams/${id}.png`;
+
+const programs=[
+ {id:'sportsbet-central',name:'Sportsbet Central',tag:'Datos y pronósticos',format:'Show en vivo',len:'30 minutos',host:'Giancarlos Figliulo y Giuseppe Palmariello',art:'chart',c:['#0a1a4a','#2a7fe0'],scene:'diamond',
+  desc:'Un show de 30 minutos donde, en vivo, estaremos comentando los datos del día sobre los pronósticos deportivos, dónde invertir tu dinero de manera inteligente y cómo ganarle a la casa siguiendo al gurú de los datos, Giancarlos Figliulo. Será un show lleno de información.'},
+ {id:'palco-vip',name:'Palco VIP',tag:'La vida de los atletas',format:'Magazine',len:'30 minutos',host:'Daniela Venieri',art:'palco',c:['#0f3fae','#58b4f1'],scene:'diamond',
+  desc:'¿Quieres saber cómo es la vida de los deportistas fuera de los terrenos de juego? Eso es Palco VIP, un magazine de 30 minutos que nos muestra la vida de nuestros atletas favoritos.'},
+ {id:'bet-al-dia',name:'Bet al Día',tag:'Noticiero diario',format:'Noticiero',host:'Carlos Noetzlin',art:'board',c:['#071538','#0f3fae'],scene:'pitch',
+  desc:'Para ganar hay que conocer el entorno. Bet al Día es un noticiero que nos muestra una radiografía diaria de los partidos, equipos y acontecimientos globales.'},
+ {id:'venezuela-power',name:'Venezuela Power',tag:'Atletas venezolanos',format:'Guía',host:'Christopher Vegas',art:'stars',c:['#0d2f8a','#58b4f1'],scene:'diamond',
+  desc:'Ganar por partida doble, eso es apoyar a nuestros atletas venezolanos. Venezuela Power es una guía sobre nuestros deportistas en béisbol, fútbol o básquetbol; es a quién jugarle y por qué jugarle. ¡En casa se juega mejor!'},
+ {id:'fuera-de-lista',name:'Fuera de Lista',tag:'Lesionados y sancionados',format:'Show',len:'30 minutos',host:'Darío Durán',art:'list',c:['#123c9c','#2a7fe0'],scene:'pitch',
+  desc:'Un show de 30 minutos conducido por Darío Durán. Los jugadores que están lesionados o sancionados también forman parte de los pronósticos deportivos: cuando una estrella falta, corres el riesgo de perder dinero o ganarlo, según desde dónde se mire.'},
+ {id:'galopando-a-la-victoria',name:'Galopando a la Victoria',tag:'Carreras de caballos',format:'Guía audiovisual',host:'Alejandro Sardi',art:'track',c:['#0a1a4a','#0f3fae'],scene:'track',
+  desc:'La guía audiovisual que apunta a convertirse en referencia dentro del mundo de las carreras de caballos. Conducida por Alejandro Sardi, el caballólogo de los hipódromos, cuenta con pronósticos de alto porcentaje de acierto.'},
+ {id:'kick-off',name:'Kick Off',tag:'NFL',format:'Show',len:'30 minutos',host:'Darío Durán',art:'gridiron',c:['#0f3fae','#2a7fe0'],scene:'gridiron',
+  desc:'Para ganar en la NFL, no basta con ver el partido; hay que descifrar cada jugada antes de que arranque. Kick Off es un show de 30 minutos conducido por Darío Durán, diseñado para entregarte el análisis más riguroso, los datos clave del emparrillado y los mejores pronósticos deportivos para dominar cada jornada de la liga de fútbol americano.'},
+ {id:'factor-clutch',name:'Factor Clutch',tag:'NBA',format:'Análisis',host:'Carlos Noetzlin',art:'court',c:['#0a1a4a','#2a7fe0'],scene:'court',
+  desc:'El análisis de la NBA en el momento más clutch del día. Los pronósticos de los juegos los ves por BET TV con Carlos Noetzlin.'}
+];
+const byId=id=>programs.find(p=>p.id===id);
+
+const LIVE='sportsbet-central';
+/* Las horas son de ejemplo hasta tener la parrilla real. */
+const guide=[
+ {t:'2:00 PM',p:'bet-al-dia',s:'Finalizado',st:'past'},
+ {t:'4:00 PM',p:'sportsbet-central',s:'En vivo ahora',st:'on'},
+ {t:'4:30 PM',p:'palco-vip',s:'Con Daniela Venieri'},
+ {t:'5:00 PM',p:'venezuela-power',s:'Con Christopher Vegas'},
+ {t:'5:30 PM',p:'fuera-de-lista',s:'Con Darío Durán'},
+ {t:'6:00 PM',p:'factor-clutch',s:'El análisis de la NBA'},
+ {t:'6:30 PM',p:'kick-off',s:'Con Darío Durán'},
+ {t:'7:00 PM',p:'galopando-a-la-victoria',s:'Con Alejandro Sardi'}
+];
+
+/* ---------- Arte generado ---------- */
+function art(kind,c,uid){
+  const g=`g${uid}`;
+  let m='';
+  const L='rgba(190,228,255,.55)';
+  if(kind==='palco'){
+    for(let i=0;i<11;i++){m+=`<ellipse cx="500" cy="440" rx="${150+i*62}" ry="${84+i*37}" fill="none" stroke="${L}" stroke-width="${9-i*.5}" stroke-dasharray="${13-i*.5} ${6}" opacity="${.9-i*.06}"/>`}
+    m+=`<circle cx="500" cy="440" r="86" fill="#fff" opacity=".9"/><circle cx="500" cy="440" r="210" fill="#fff" opacity=".1"/>`;
+  }else if(kind==='diamond'){
+    m=`<g fill="none" stroke="${L}" stroke-width="4"><path d="M320 340 170 190 320 40 470 190Z"/><path d="M320 340 40-20M320 340 600-20" opacity=".55"/><path d="M60 40Q320-130 580 40" opacity=".55"/><circle cx="320" cy="205" r="24"/></g><g fill="#fff"><rect x="460" y="180" width="20" height="20" transform="rotate(45 470 190)"/><rect x="310" y="30" width="20" height="20" transform="rotate(45 320 40)"/><rect x="160" y="180" width="20" height="20" transform="rotate(45 170 190)"/></g>`;
+  }else if(kind==='pitch'){
+    m=`<g fill="none" stroke="${L}" stroke-width="4"><rect x="40" y="30" width="560" height="300"/><path d="M320 30V330"/><circle cx="320" cy="180" r="72"/><rect x="40" y="95" width="104" height="170"/><rect x="496" y="95" width="104" height="170"/></g><circle cx="320" cy="180" r="7" fill="#fff"/>`;
+  }else if(kind==='chart'){
+    [70,105,88,150,132,190,175,240,285].forEach((h,i)=>{m+=`<rect x="${252+i*40}" y="${360-h}" width="28" height="${h}" fill="#fff" opacity="${.14+i*.085}"/>`});
+    m+=`<path d="M266 280 306 235 346 262 386 195 426 215 466 150 506 170 546 100 586 55" fill="none" stroke="#fff" stroke-width="5"/>`;
+  }else if(kind==='stars'){
+    for(let i=0;i<8;i++){
+      const t=Math.PI*(1.15+i*.1),cx=320+Math.cos(t)*230,cy=330+Math.sin(t)*230;let d='';
+      for(let k=0;k<10;k++){const r=k%2?10:25,q=-Math.PI/2+k*Math.PI/5;d+=(k?'L':'M')+(cx+Math.cos(q)*r).toFixed(1)+' '+(cy+Math.sin(q)*r).toFixed(1)}
+      m+=`<path d="${d}Z" fill="#fff" opacity=".92"/>`;
+    }
+  }else if(kind==='list'){
+    [0,1,2,3,4,5].forEach(i=>{const y=44+i*50,w=[230,300,190,270,210,250][i];m+=`<rect x="290" y="${y-11}" width="24" height="24" rx="4" fill="#fff" opacity=".28"/><rect x="330" y="${y-5}" width="${w}" height="11" rx="5" fill="#fff" opacity=".28"/>`});
+    m+=`<path d="M278 144 616 144" stroke="#fff" stroke-width="5"/><g stroke="#fff" stroke-width="16" stroke-linecap="round"><path d="M104 118 196 210M196 118 104 210"/></g>`;
+  }else if(kind==='track'){
+    for(let i=0;i<7;i++){m+=`<rect x="${50+i*22}" y="${28+i*22}" width="${540-i*44}" height="${304-i*44}" rx="${152-i*22}" fill="none" stroke="${i===0||i===6?'#fff':L}" stroke-width="${i===0||i===6?4:2}" opacity="${i===0||i===6?.8:.6}"/>`}
+    m+=`<path d="M320 28V182" stroke="#fff" stroke-width="5" stroke-dasharray="9 7"/>`;
+  }else if(kind==='gridiron'){
+    for(let i=0;i<=10;i++){m+=`<path d="M${20+i*60} 0V360" stroke="${L}" stroke-width="${i%5?2.5:5}"/>`;for(let j=0;j<5;j++)m+=`<path d="M${50+i*60-8} ${118+j*31}h16" stroke="${L}" stroke-width="2"/>`}
+    m+=`<ellipse cx="320" cy="96" rx="58" ry="33" fill="#fff" transform="rotate(-24 320 96)"/><path d="M286 96h68M302 87v18M320 87v18M338 87v18" stroke="#0f3fae" stroke-width="4" transform="rotate(-24 320 96)"/>`;
+  }else if(kind==='court'){
+    m=`<g fill="none" stroke="${L}" stroke-width="4"><path d="M30 0V360M30 40H150A140 140 0 0 1 150 320H30"/><rect x="30" y="112" width="178" height="136"/><path d="M208 112a68 68 0 0 1 0 136"/><path d="M610 0V360"/><circle cx="610" cy="180" r="84"/></g><circle cx="74" cy="180" r="15" fill="none" stroke="#fff" stroke-width="5"/><path d="M58 150V210" stroke="#fff" stroke-width="6"/>`;
+  }else{
+    for(let x=0;x<34;x++)for(let y=0;y<19;y++){const on=(Math.sin(x*1.3+y*.7)+Math.cos(y*1.1-x*.4))>.55;m+=`<circle cx="${x*19+8}" cy="${y*19+8}" r="${on?6:3}" fill="#fff" opacity="${on?.6:.1}"/>`}
+  }
+  return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="640" height="360" fill="url(#${g})"/>${m}</svg>`;
+}
+
+/* ---------- Escena animada de la señal ---------- */
+let stages=[];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function runScene(canvas,kind,state){
+  const ctx=canvas.getContext('2d');
+  const W=1280,H=720,hz=H*.44;
+  const rng=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(42);
+  const crowd=Array.from({length:1100},()=>({x:rng()*W*1.3-W*.15,y:hz-rng()*H*.2,p:rng()*6.28,r:rng()*1.5+.6,f:rng()>.97}));
+  const dust=Array.from({length:50},()=>({x:rng()*W,y:rng()*H*.7,s:rng()*.3+.1,r:rng()*1.8+.4}));
+  const towers=[.1,.33,.67,.9];
+  const f=560,cam=7.5;
+  let camX=0;
+  const P=(x,z)=>({x:W/2+(x-camX)*f/z,y:hz+cam*f/z});
+  function poly(pts,close){ctx.beginPath();pts.forEach((p,i)=>{const q=P(p[0],p[1]);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});if(close)ctx.closePath()}
+  function field(){
+    const g=ctx.createLinearGradient(0,hz,0,H);g.addColorStop(0,'#0c3a9c');g.addColorStop(1,'#123fa8');
+    ctx.fillStyle=g;ctx.fillRect(0,hz,W,H-hz);
+    ctx.fillStyle='rgba(120,190,255,.07)';
+    for(let i=-20;i<20;i+=2){poly([[i*5,4],[(i+1)*5,4],[(i+1)*5,200],[i*5,200]],true);ctx.fill()}
+    ctx.strokeStyle='rgba(200,232,255,.9)';ctx.fillStyle='#e9f5ff';ctx.lineJoin='round';
+    if(kind==='pitch'){
+      ctx.lineWidth=3;poly([[-34,12],[34,12],[34,70],[-34,70]],true);ctx.stroke();
+      poly([[0,12],[0,70]]);ctx.stroke();
+      const c=[];for(let a=0;a<=40;a++){const t=a/40*6.283;c.push([Math.cos(t)*9,41+Math.sin(t)*9])}
+      poly(c,true);ctx.stroke();
+      poly([[-14,12],[-14,24],[14,24],[14,12]]);ctx.stroke();
+      poly([[-14,70],[-14,58],[14,58],[14,70]]);ctx.stroke();
+    }else if(kind==='gridiron'){
+      ctx.lineWidth=2.5;poly([[-26,12],[26,12],[26,76],[-26,76]],true);ctx.stroke();
+      for(let i=0;i<=11;i++){const z=12+i*5.8;ctx.lineWidth=i%2?1.5:3;poly([[-26,z],[26,z]]);ctx.stroke();for(const x of [-8,8]){poly([[x-.7,z+2.9],[x+.7,z+2.9]]);ctx.stroke()}}
+      ctx.fillStyle='rgba(88,180,241,.25)';poly([[-26,12],[26,12],[26,17.8],[-26,17.8]],true);ctx.fill();
+    }else if(kind==='court'){
+      ctx.lineWidth=3;poly([[-16,12],[16,12],[16,46],[-16,46]],true);ctx.stroke();
+      poly([[-16,29],[16,29]]);ctx.stroke();
+      const circ=(cx,cz,r,a0,a1)=>{const q=[];for(let a=a0;a<=a1;a+=6){const t=a*Math.PI/180;q.push([cx+Math.cos(t)*r,cz+Math.sin(t)*r])}poly(q);ctx.stroke()};
+      circ(0,29,3.8,0,360);
+      for(const [e,d] of [[12,1],[46,-1]]){poly([[-5,e],[-5,e+d*12],[5,e+d*12],[5,e]]);ctx.stroke();circ(0,e+d*12,3.8,0,360);circ(0,e+d*2,14,d>0?0:180,d>0?180:360)}
+    }else if(kind==='track'){
+      const lane=(rx,rz)=>{const q=[];for(let a=0;a<=360;a+=5){const t=a*Math.PI/180;q.push([Math.cos(t)*rx,48+Math.sin(t)*rz])}return q};
+      ctx.fillStyle='rgba(88,180,241,.16)';poly(lane(44,30),true);ctx.fill();
+      ctx.fillStyle='#0b2f86';poly(lane(30,20),true);ctx.fill();
+      ctx.lineWidth=3;[[44,30],[30,20]].forEach(r=>{poly(lane(r[0],r[1]),true);ctx.stroke()});
+      ctx.lineWidth=1;ctx.strokeStyle='rgba(200,232,255,.35)';[[33.5,22.5],[37,25],[40.5,27.5]].forEach(r=>{poly(lane(r[0],r[1]),true);ctx.stroke()});
+    }else{
+      const home=9,b=20,d=b*Math.SQRT1_2*1.05;
+      ctx.fillStyle='rgba(88,180,241,.22)';poly([[0,home],[d,home+d],[0,home+2*d],[-d,home+d]],true);ctx.fill();
+      ctx.lineWidth=3;poly([[0,home],[d,home+d],[0,home+2*d],[-d,home+d]],true);ctx.stroke();
+      poly([[0,home],[60,home+60]]);ctx.stroke();poly([[0,home],[-60,home+60]]);ctx.stroke();
+      const arc=[];for(let a=-45;a<=45;a+=4){const t=a*Math.PI/180;arc.push([Math.sin(t)*58,home+Math.cos(t)*58])}
+      poly(arc);ctx.stroke();
+      ctx.fillStyle='#fff';[[d,home+d],[0,home+2*d],[-d,home+d],[0,home]].forEach(q=>{const p=P(q[0],q[1]),s=420/q[1];ctx.fillRect(p.x-s/2,p.y-s/4,s,s/2)});
+      const m=P(0,home+d),r=2600/(home+d);ctx.beginPath();ctx.ellipse(m.x,m.y,r,r/2.6,0,0,6.3);ctx.fillStyle='rgba(200,232,255,.3)';ctx.fill();
+    }
+  }
+  function draw(t){
+    camX=reduce?0:Math.sin(t*.13)*3.4;
+    const sky=ctx.createLinearGradient(0,0,0,hz);sky.addColorStop(0,'#030924');sky.addColorStop(1,'#0d2f85');
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,hz+2);
+    const off=-camX*14;
+    crowd.forEach(c=>{const tw=.3+.3*Math.sin(t*1.6+c.p);ctx.fillStyle=c.f&&Math.sin(t*3+c.p)>.97?'#fff':`rgba(150,205,255,${tw})`;ctx.fillRect(c.x+off,c.y,c.r*1.6,c.r*1.6)});
+    ctx.fillStyle='#071a57';ctx.fillRect(0,hz-7,W,9);
+    field();
+    ctx.globalCompositeOperation='lighter';
+    towers.forEach(tx=>{
+      const x=W*tx+off*.6,y=H*.11;
+      const beam=ctx.createLinearGradient(0,y,0,H*.8);beam.addColorStop(0,'rgba(140,205,255,.2)');beam.addColorStop(1,'rgba(140,205,255,0)');
+      ctx.fillStyle=beam;ctx.beginPath();ctx.moveTo(x-26,y);ctx.lineTo(x+26,y);ctx.lineTo(W*.5+(x-W*.5)*.35+150,H*.8);ctx.lineTo(W*.5+(x-W*.5)*.35-150,H*.8);ctx.closePath();ctx.fill();
+      const gl=ctx.createRadialGradient(x,y,4,x,y,150);gl.addColorStop(0,'rgba(190,230,255,.95)');gl.addColorStop(.18,'rgba(90,170,255,.4)');gl.addColorStop(1,'rgba(40,110,230,0)');
+      ctx.fillStyle=gl;ctx.fillRect(x-150,y-150,300,300);
+      ctx.fillStyle='#fff';for(let i=0;i<6;i++)for(let j=0;j<3;j++)ctx.fillRect(x-24+i*9,y-11+j*9,5,5);
+    });
+    ctx.fillStyle='rgba(190,228,255,.5)';
+    dust.forEach(d=>{const y=(d.y-t*d.s*14)%(H*.7);ctx.beginPath();ctx.arc(d.x+Math.sin(t*.3+d.y)*12,y<0?y+H*.7:y,d.r,0,6.3);ctx.fill()});
+    ctx.globalCompositeOperation='source-over';
+  }
+  function fit(){const dpr=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth||640;const s=Math.min(1,(w*dpr)/W);canvas.width=W*s;canvas.height=H*s;ctx.setTransform(s,0,0,s,0,0)}
+  fit();
+  let raf=0,last=0,seen=true,dead=false;
+  const start=performance.now();
+  const loop=now=>{ if(dead)return; raf=requestAnimationFrame(loop); if(!seen||!state.playing||now-last<33)return; last=now; draw((now-start)/1000)};
+  draw(4);
+  if(!reduce)raf=requestAnimationFrame(loop);
+  const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(canvas);
+  const ro=new ResizeObserver(()=>{fit();draw((performance.now()-start)/1000)});ro.observe(canvas);
+  return()=>{dead=true;cancelAnimationFrame(raf);io.disconnect();ro.disconnect()};
+}
+
+const I={
+ play:'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+ on:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM16 8.5a5 5 0 0 1 0 7l1.4 1.4a7 7 0 0 0 0-9.8z"/></svg>',
+ off:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM22 9.4 20.6 8 18 10.6 15.4 8 14 9.4 16.6 12 14 14.6 15.4 16 18 13.4 20.6 16 22 14.6 19.4 12z"/></svg>',
+ full:'<svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg>'
+};
+function mountStage(host,p,opts){
+  opts=opts||{};
+  host.innerHTML=`<div class="stage" role="region" aria-label="Reproductor de ${p.name}, formato 16:9">
+    <canvas aria-hidden="true"></canvas>
+    <div class="st-top"><span class="tag-live${opts.rep?' rep':''}"><i></i><span class="st-lab">${opts.rep?'REPETICIÓN':'EN VIVO'}</span></span>
+    <img class="st-mark" src="${LOGO}" alt="" onerror="this.remove()"></div>
+    <div class="lower${p.name.length>16?' long':''}"><span class="st-tag">${p.tag}</span><strong>${p.name}</strong><em class="st-sub">${opts.sub||'Programación de BET TV'}</em></div>
+    <div class="ctrl">
+      <button class="ic b-play" type="button" aria-label="Pausar">${I.pause}</button>
+      <button class="ic b-vol" type="button" aria-label="Activar sonido">${I.off}</button>
+      <div class="track" aria-hidden="true"><i></i></div>
+      <span class="q">1080p</span>
+      <button class="ic b-full" type="button" aria-label="Pantalla completa">${I.full}</button>
+    </div></div>`;
+  const stage=host.firstElementChild,state={playing:true};
+  const b=stage.querySelector('.b-play'),v=stage.querySelector('.b-vol');
+  b.onclick=()=>{state.playing=!state.playing;b.innerHTML=state.playing?I.pause:I.play;b.setAttribute('aria-label',state.playing?'Pausar':'Reproducir')};
+  let muted=true;
+  v.onclick=()=>{muted=!muted;v.innerHTML=muted?I.off:I.on;v.setAttribute('aria-label',muted?'Activar sonido':'Silenciar')};
+  stage.querySelector('.b-full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>toast('Este navegador no permite pantalla completa aquí'))};
+  const stop=runScene(stage.querySelector('canvas'),p.scene,state);
+  stages.push(stop);
+  return stage;
+}
+
+/* ---------- Render de inicio ---------- */
+const crestHTML=t=>t.id?`<img class="crest" src="${crest(t.id)}" alt="" width="26" height="26" data-s="${t.s}">`:`<span class="crest crest-txt" aria-hidden="true">${t.s}</span>`;
+document.addEventListener('error',e=>{const el=e.target;if(el.tagName==='IMG'&&el.classList.contains('crest')){const s=document.createElement('span');s.className='crest crest-txt';s.textContent=el.dataset.s;el.replaceWith(s)}},true);
+
+let PICKS=[],pf='todos';
+const SPK={beisbol:'Béisbol',futbol:'Fútbol',nba:'NBA',nfl:'NFL',tenis:'Tenis',boxeo:'Boxeo'};
+function renderPicks(){
+  const row=document.getElementById('pick-row');
+  const l=PICKS.filter(g=>pf==='todos'||g.sport===pf);
+  row.innerHTML=l.length?l.map(g=>{
+    const t=(x,cls)=>`<div class="team${cls}">${crestHTML(x)}<span>${esc(x.n)}</span><span class="pct">${x.p!=null?x.p+'%':''}</span></div>`;
+    const has=g.a.p!=null&&g.b.p!=null;
+    const top=[g.a,g.b,...(g.draw!=null?[{n:'Empate',p:g.draw}]:[])].reduce((m,x)=>x.p!=null&&(m==null||x.p>m.p)?x:m,null);
+    const conf=!top?0:top.p>=65?3:top.p>=55?2:1;
+    return `<article class="pick">
+      <div class="pick-top"><span><b>${esc(g.league)}</b></span><span>${esc(g.time)}</span></div>
+      <div class="teams">${t(g.a,top===g.a?' fav':'')}${t(g.b,top===g.b?' fav':'')}${g.draw!=null?`<div class="team draw"><span class="crest"></span><span>Empate</span><span class="pct">${g.draw}%</span></div>`:''}</div>
+      ${has?`<div class="bar" aria-hidden="true"><i style="width:${g.a.p}%"></i></div>`:''}
+      <div class="verdict">${has?`<span>Favorito: <b>${esc(top.n)}</b></span><span class="conf" role="img" aria-label="Confianza ${conf} de 3">${[1,2,3].map(i=>`<i class="${i<=conf?'y':''}"></i>`).join('')}</span>`:'<span class="nodds">Cuota no disponible todavía</span>'}</div>
+    </article>`}).join(''):'<p class="pick-note">No hay partidos cargados para hoy. Los pronósticos se publican cada mañana.</p>';
+  const have=Object.keys(SPK).filter(k=>PICKS.some(g=>g.sport===k));
+  document.getElementById('pchips').innerHTML=(have.length>1?['todos',...have]:[]).map(k=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${k===pf}">${k==='todos'?'Todos':SPK[k]}</button>`).join('');
+}
+function card(p,i,big){
+  const live=p.id===LIVE;
+  return `<a class="card${big?' big':''}" href="#programa-${p.id}">${art(p.art,p.c,`c${big?'b':''}${i}`)}
+    ${live?'<span class="tag-live"><i></i>EN VIVO</span>':''}
+    <h3>${p.name}</h3><span>${p.host?`${p.tag} · ${p.host}`:p.tag}</span></a>`;
+}
+/* ---------- Noticias reales (news.json, se actualiza dos veces al día) ---------- */
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SPORTS=['Fútbol','Béisbol','NFL','NBA','Tenis','Pádel','F1','Boxeo','Red Bull'];
+const SART={'Fútbol':['pitch',['#0f3fae','#58b4f1']],'Béisbol':['diamond',['#0a1a4a','#2a7fe0']],'NFL':['gridiron',['#0f3fae','#2a7fe0']],'NBA':['court',['#0a1a4a','#2a7fe0']],'F1':['track',['#071538','#0f3fae']],'Tenis':['court',['#0d2f8a','#58b4f1']],'Pádel':['court',['#123c9c','#58b4f1']],'Boxeo':['palco',['#0a1a4a','#0f3fae']],'Red Bull':['stars',['#0f3fae','#58b4f1']]};
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fdate=d=>{const q=String(d||'').split('-').map(Number);return q[2]&&q[1]?q[2]+' '+MES[q[1]-1]:''};
+let NEWS=[],nf='Todas',lastF=null;
+let PHOTOS={};
+const hsh=x=>{let h=0;for(const c of String(x))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const nArt=(n,uid)=>{if(n.img)return `<img src="${esc(n.img)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;const ph=PHOTOS[n.sport];if(ph&&ph.length){const f=ph[hsh(n.id)%ph.length];return `<img src="${esc(f.src||f)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`}const a=SART[n.sport]||['dots',['#0f3fae','#58b4f1']];return art(a[0],a[1],uid)};
+function renderHeads(){
+  document.getElementById('slots').innerHTML=NEWS.slice(0,8).map((n,i)=>`<li><a class="slot" data-id="${esc(n.id)}" role="button" tabindex="0"><div class="ph">${nArt(n,'h'+i)}</div><div><time>${esc(n.league)} · ${esc(fdate(n.date))}</time><b>${esc(n.title)}</b></div></a></li>`).join('');
+}
+function renderNews(){
+  const l=NEWS.filter(n=>nf==='Todas'||n.sport===nf);
+  const f=l.find(n=>n.featured)||l[0],rest=l.filter(n=>n!==f).slice(0,7);
+  document.getElementById('lead').innerHTML=f?`<a data-id="${esc(f.id)}" role="button" tabindex="0"><div class="lead-art">${nArt(f,'lead')}</div><span class="kicker">${esc(f.league)}<span>${esc(fdate(f.date))}</span></span><h3>${esc(f.title)}</h3><p>${esc(f.summary)}</p><span class="src">Fuente: ${esc(f.source)}</span></a>`:'<p class="empty">Todavía no hay noticias de este deporte. Vuelve en la próxima actualización.</p>';
+  document.getElementById('feed').innerHTML=rest.map(n=>`<li><a data-id="${esc(n.id)}" role="button" tabindex="0"><span class="kicker">${esc(n.league)}<span>${esc(fdate(n.date))}</span></span><h3>${esc(n.title)}</h3></a></li>`).join('');
+  const have=SPORTS.filter(k=>NEWS.some(n=>n.sport===k));
+  document.getElementById('nchips').innerHTML=['Todas',...have].map(k=>`<button class="chip" type="button" data-k="${esc(k)}" aria-pressed="${k===nf}">${esc(k)}</button>`).join('');
+}
+function openNews(id){
+  const n=NEWS.find(x=>x.id===id);if(!n)return;lastF=document.activeElement;
+  document.getElementById('rbody').innerHTML=`<div class="lead-art">${nArt(n,'rd')}</div><div class="in"><span class="kicker">${esc(n.league)}<span>${esc(fdate(n.date))}</span></span><h2>${esc(n.title)}</h2><p class="sum">${esc(n.summary)}</p>${(n.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}<div class="cred">Redacción BET TV con información de <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.source)} ↗</a></div></div>`;
+  const r=document.getElementById('reader');r.hidden=false;document.body.style.overflow='hidden';document.getElementById('rclose').focus();
+}
+function closeNews(){document.getElementById('reader').hidden=true;document.body.style.overflow='';if(lastF)lastF.focus()}
+document.getElementById('rclose').onclick=closeNews;
+document.getElementById('reader').addEventListener('click',e=>{if(e.target.id==='reader')closeNews()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('reader').hidden)closeNews()});
+const newsBox=document.querySelector('.news-grid');
+const slotsBox=document.getElementById('slots');
+slotsBox.addEventListener('click',e=>{const a=e.target.closest('[data-id]');if(a){e.preventDefault();openNews(a.dataset.id)}});
+slotsBox.addEventListener('keydown',e=>{const a=e.target.closest('[data-id]');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openNews(a.dataset.id)}});
+newsBox.addEventListener('click',e=>{const a=e.target.closest('[data-id]');if(a){e.preventDefault();openNews(a.dataset.id)}});
+newsBox.addEventListener('keydown',e=>{const a=e.target.closest('[data-id]');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openNews(a.dataset.id)}});
+document.getElementById('nchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;nf=b.dataset.k;renderNews()});
+const PHOTOS_SRC=window.PHOTOS_DATA?Promise.resolve(window.PHOTOS_DATA):fetch('photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+const NEWS_SRC=window.NEWS_DATA?Promise.resolve(window.NEWS_DATA):fetch('news.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([NEWS_SRC,PHOTOS_SRC]).then(([d,ph])=>{
+  PHOTOS=(ph&&ph.photos)||{};
+  NEWS=(d.items||[]).filter(n=>n&&n.id&&n.title);
+  const t=new Date(d.updated);
+  document.getElementById('news-upd').textContent=isNaN(t)?'Lo que está pasando en el mundo deportivo':'Actualizado el '+t.toLocaleDateString('es-VE',{day:'numeric',month:'long'})+' a las '+t.toLocaleTimeString('es-VE',{hour:'numeric',minute:'2-digit'})+' · Cada nota con su fuente';
+  renderNews();renderHeads();
+}).catch(()=>{document.getElementById('news-upd').textContent='No se pudieron cargar las noticias. Intenta de nuevo en unos minutos.'});
+document.getElementById('show-grid').innerHTML=programs.map((p,i)=>card(p,i,i===0)).join('');
+document.getElementById('pchips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;pf=c.dataset.f;renderPicks()});
+const PICKS_SRC=window.PICKS_DATA?Promise.resolve(window.PICKS_DATA):fetch('picks.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+PICKS_SRC.then(d=>{
+  PICKS=(d.items||[]).filter(g=>g&&g.a&&g.b);
+  const q=String(d.date||'').split('-').map(Number);
+  if(q[2]){const dt=new Date(q[0],q[1]-1,q[2]);const t=dt.toLocaleDateString('es-VE',{weekday:'long',day:'numeric',month:'long'});document.getElementById('picks-date').textContent=t.charAt(0).toUpperCase()+t.slice(1)+' · Hora de Venezuela';}
+  document.getElementById('pick-note').textContent='Porcentaje de probabilidad calculado a partir de las cuotas del día'+(d.sources&&d.sources.length?' ('+d.sources.join(', ')+')':'')+'. Análisis deportivo, no garantiza resultados.';
+  renderPicks();
+}).catch(()=>{PICKS=[];renderPicks()});
+
+let homeStage=null;
+function mountHome(){
+  homeStage=mountStage(document.getElementById('home-stage'),byId(LIVE),{sub:'Con Giancarlos Figliulo y Giuseppe Palmariello'});
+  const sync=()=>document.documentElement.style.setProperty('--stage-h',homeStage.offsetHeight+'px');
+  sync();new ResizeObserver(sync).observe(homeStage);
+
+  /* Señal real del canal de Kick. La animación queda como respaldo. */
+  const KICK='https://player.kick.com/bettvstreaming?autoplay=true&muted=true';
+  const frame=document.createElement('iframe');
+  frame.className='kick';frame.title='Señal en vivo de BET TV';
+  frame.allow='autoplay; fullscreen; picture-in-picture';frame.allowFullscreen=true;
+  homeStage.append(frame);
+  const real=document.getElementById('sig-real'),demo=document.getElementById('sig-demo');
+  const use=on=>{
+    real.setAttribute('aria-pressed',on);demo.setAttribute('aria-pressed',!on);
+    frame.hidden=!on;
+    const src=on?KICK:'about:blank';
+    if(frame.src!==src)frame.src=src;
+  };
+  real.onclick=()=>use(true);demo.onclick=()=>use(false);
+  /* Dentro del visor de Claude los reproductores externos están bloqueados: ahí arranca con la animación. */
+  let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+  use(!framed);
+}
+
+/* ---------- Página de programa ---------- */
+function episodes(p){
+  return [
+   {t:'Programa del miércoles',d:'4 de noviembre',l:'0:29:12'},
+   {t:'Programa del martes',d:'3 de noviembre',l:'0:28:40'},
+   {t:'Lo mejor de la semana',d:'30 de octubre',l:'0:24:05'},
+   {t:'Programa del jueves',d:'29 de octubre',l:'0:29:31'}
+  ];
+}
+function renderShow(p){
+  const main=document.getElementById('show'),onAir=p.id===LIVE;
+  const others=programs.filter(x=>x.id!==p.id).slice(0,4);
+  const eps=episodes(p);
+  main.innerHTML=`<div class="show-page wrap">
+    <a class="back" href="#programas">← Todos los programas</a>
+    <div class="sp-grid">
+      <div id="sp-stage"></div>
+      <div class="sp-info">
+        <h1>${p.name}</h1>
+        <p class="tagline">${p.tag}</p>
+        <p class="desc">${p.desc}</p>
+        <dl class="facts">
+          <div><dt>Formato</dt><dd>${p.format}</dd></div>
+          ${p.len?`<div><dt>Duración</dt><dd>${p.len}</dd></div>`:''}
+          ${p.host?`<div><dt>Conducción</dt><dd>${p.host}</dd></div>`:''}
+          ${onAir?'<div><dt>Estado</dt><dd>En vivo ahora</dd></div>':''}
+        </dl>
+        <a class="btn" href="#en-vivo">Ver la señal en vivo</a>
+      </div>
+    </div>
+    <section class="eps" aria-labelledby="t-eps">
+      <div class="sec-h"><h2 id="t-eps">Episodios anteriores</h2></div>
+      <div class="ep-grid">${eps.map((e,i)=>`<button class="ep" type="button" data-i="${i}"><div class="thumb">${art(p.art,p.c,'e'+i)}<u>${e.l}</u></div><b>${e.t}</b><small>${e.d}</small></button>`).join('')}</div>
+    </section>
+    <section class="more" aria-labelledby="t-more">
+      <div class="sec-h"><h2 id="t-more">Otros programas</h2></div>
+      <div class="show-grid">${others.map((x,i)=>card(x,'o'+i)).join('')}</div>
+    </section>
+  </div>`;
+  const stage=mountStage(document.getElementById('sp-stage'),p,{rep:!onAir,sub:onAir?(p.host?`Con ${p.host}`:p.tag):'Último episodio disponible'});
+  main.querySelectorAll('.ep').forEach(b=>b.onclick=()=>{
+    const e=eps[+b.dataset.i];
+    main.querySelectorAll('.ep').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','true');
+    const lab=stage.querySelector('.tag-live');lab.classList.add('rep');stage.querySelector('.st-lab').textContent='REPETICIÓN';
+    stage.querySelector('.st-sub').textContent=`${e.t}, ${e.d}`;
+    stage.scrollIntoView({block:'center'});
+  });
+}
+
+/* ---------- Rutas ---------- */
+function route(){
+  const h=location.hash.slice(1)||'inicio';
+  const m=h.match(/^programa-(.+)$/),p=m&&byId(m[1]),wasShow=!document.getElementById('show').hidden;
+  document.getElementById('home').hidden=!!p;
+  document.getElementById('show').hidden=!p;
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',p?a.hash==='#programas':a.hash==='#'+h));
+  if(p){
+    renderShow(p);document.title=`${p.name} | BET TV`;window.scrollTo({top:0,behavior:'instant'});
+  }else{
+    document.title='BET TV';
+    const t=document.getElementById(h),behavior=wasShow||reduce||!booted?'instant':'smooth';
+    if(t)t.scrollIntoView({behavior});else window.scrollTo({top:0,behavior});
+  }
+}
+let booted=false;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+addEventListener('hashchange',route);
+
+let tt;
+function toast(msg){
+  let el=document.querySelector('.toast');
+  if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.append(el)}
+  el.textContent=msg;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2600);
+}
+
+mountHome();
+route();
+booted=true;
+})();
+</script>
+</body>
+</html>

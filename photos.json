@@ -1,0 +1,49 @@
+{
+ "photos": {
+  "Fútbol": [
+   "fotos/futbol-1.jpg",
+   "fotos/futbol-2.jpg",
+   "fotos/futbol-3.jpg"
+  ],
+  "Béisbol": [
+   "fotos/beisbol-1.jpg",
+   "fotos/beisbol-2.jpg",
+   "fotos/beisbol-3.jpg"
+  ],
+  "NFL": [
+   "fotos/nfl-1.jpg",
+   "fotos/nfl-2.jpg",
+   "fotos/nfl-3.jpg"
+  ],
+  "NBA": [
+   "fotos/nba-1.jpg",
+   "fotos/nba-2.jpg",
+   "fotos/nba-3.jpg"
+  ],
+  "Tenis": [
+   "fotos/tenis-1.jpg",
+   "fotos/tenis-2.jpg",
+   "fotos/tenis-3.jpg"
+  ],
+  "Pádel": [
+   "fotos/padel-1.jpg",
+   "fotos/padel-2.jpg",
+   "fotos/padel-3.jpg"
+  ],
+  "F1": [
+   "fotos/f1-1.jpg",
+   "fotos/f1-2.jpg",
+   "fotos/f1-3.jpg"
+  ],
+  "Boxeo": [
+   "fotos/boxeo-1.jpg",
+   "fotos/boxeo-2.jpg",
+   "fotos/boxeo-3.jpg"
+  ],
+  "Red Bull": [
+   "fotos/red-bull-1.jpg",
+   "fotos/red-bull-2.jpg",
+   "fotos/red-bull-3.jpg"
+  ]
+ }
+}
