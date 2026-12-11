@@ -84,7 +84,7 @@ async function enVivo(request, env, ctx) {
   const headers = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' };
   if (!env.APISPORTS_KEY) return new Response(JSON.stringify({ error: 'sin-clave' }), { status: 503, headers });
   const ttl = Math.max(30, parseInt(env.LIVE_TTL || '900', 10));
-  const cache = caches.default, key = new Request(new URL('/api/en-vivo?v=1', request.url).toString());
+  const cache = caches.default, key = new Request(new URL('/api/en-vivo?v=2', request.url).toString());
   const hit = await cache.match(key);
   if (hit) return hit;
   let body;
