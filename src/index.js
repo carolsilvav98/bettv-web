@@ -30,8 +30,18 @@ function hourLabel(iso) {
 }
 
 async function api(host, path, env) {
-  const r = await fetch(`https://${host}${path}`, { headers: { 'x-apisports-key': env.APISPORTS_KEY } });
-  if (!r.ok) throw new Error(`${host} ${r.status}`);
+  const r = await fetch(`https://${host}${path}`, {
+    headers: {
+      'x-apisports-key': (env.APISPORTS_KEY || '').trim(),
+      'accept': 'application/json',
+      'user-agent': 'BETTV-Web/1.0 (+https://bettv.carolsilvav98.workers.dev)',
+    },
+  });
+  if (!r.ok) {
+    // Se incluye el inicio de la respuesta para poder ver el motivo (nunca incluye la clave).
+    const txt = (await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 160);
+    throw new Error(`${host} ${r.status}${txt ? ' — ' + txt : ''}`);
+  }
   const j = await r.json();
   const errs = j.errors && (Array.isArray(j.errors) ? j.errors : Object.values(j.errors));
   if (errs && errs.length) throw new Error(`${host}: ${errs.join(', ')}`);
@@ -84,7 +94,7 @@ async function enVivo(request, env, ctx) {
   const headers = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' };
   if (!env.APISPORTS_KEY) return new Response(JSON.stringify({ error: 'sin-clave' }), { status: 503, headers });
   const ttl = Math.max(30, parseInt(env.LIVE_TTL || '900', 10));
-  const cache = caches.default, key = new Request(new URL('/api/en-vivo?v=2', request.url).toString());
+  const cache = caches.default, key = new Request(new URL('/api/en-vivo?v=3', request.url).toString());
   const hit = await cache.match(key);
   if (hit) return hit;
   let body;
