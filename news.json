@@ -1,11 +1,302 @@
 {
- "updated": "2026-12-09T15:58:00-04:00",
+ "updated": "2026-12-11T06:49:09-04:00",
  "items": [
+  {
+   "id": "lvbp-leones-ballesteros-grand-slam",
+   "sport": "Béisbol",
+   "league": "LVBP",
+   "title": "Grand slam de Ballesteros devuelve a los Leones a la cima solitaria",
+   "summary": "Caracas remontó 8-4 ante Margarita en Guatamare y quedó a un juego de ventaja sobre los Tigres de Aragua.",
+   "body": [
+    "Moisés Ballesteros entró como emergente en el séptimo inning y desapareció la pelota con las bases llenas ante Diógenes Almengo. Fue su primer jonrón de la campaña y le dio la vuelta al juego, que quedó 5-2 a favor de los melenudos.",
+    "En el noveno, los Leones fabricaron tres carreras más con sencillo de Wuilfredo Antúnez, elevado de sacrificio de Josué Briceño y triple de Lenyn Sosa. Margarita respondió con dos en la baja del episodio, pero no le alcanzó. Wilmer Font (2-2) se llevó la victoria tras seis entradas y Luis Cohen (2-2) cargó con la derrota.",
+    "Con el triunfo, Caracas (27-17) quedó solo en el primer lugar, un juego por encima de Aragua. Los Bravos (16-29) suman siete derrotas seguidas. En la jornada, La Guaira aplastó 16-2 a Anzoátegui y Lara venció 8-3 a los Tigres."
+   ],
+   "source": "El Nacional",
+   "url": "https://www.elnacional.com/2026/12/jonron-con-bases-llenas-de-moises-ballesteros-volteo-el-juego-y-leones-volvio-a-quedarse-solo-en-la-cima/",
+   "date": "2026-12-10",
+   "featured": true,
+   "img": "fotos/noticias/lvbp-leones-ballesteros-grand-slam.jpg",
+   "img_credit": "volzi / Pixabay"
+  },
+  {
+   "id": "futve-final-carabobo-tachira-vuelta",
+   "sport": "Fútbol",
+   "league": "Liga FUTVE",
+   "title": "Carabobo recibe al Táchira con la primera estrella a un empate",
+   "summary": "El Granate ganó 0-1 la ida en Pueblo Nuevo y este sábado define la Gran Final de la Liga FUTVE en el Misael Delgado.",
+   "body": [
+    "Carabobo FC llega a la vuelta de la Gran Final con ventaja: el defensor argentino Ezequiel Neira marcó de cabeza al minuto 38 en San Cristóbal, tras un tiro libre de Maurice Cova, para el 0-1 de la ida.",
+    "El partido decisivo será el sábado 12 de diciembre a las 5:30 p. m. en el Polideportivo Misael Delgado de Valencia. A Carabobo, dirigido por Daniel Farías, le basta un empate para ser campeón. El Deportivo Táchira de Álvaro Recoba necesita ganar por un gol para forzar los penales, o por dos para levantar el título.",
+    "Es la tercera final consecutiva para los valencianos, que perdieron la de 2024 ante el propio Táchira en penales y la de 2025 frente a UCV FC."
+   ],
+   "source": "Balonazos",
+   "url": "https://www.balonazos.com/carabobo-fc-va-por-su-primera-estrella-en-su-tercera-final-consecutiva-de-la-liga-futve/",
+   "date": "2026-12-10",
+   "featured": true,
+   "img": "fotos/noticias/futve-final-carabobo-tachira-vuelta.jpg",
+   "img_credit": "Antranias / Pixabay"
+  },
+  {
+   "id": "boxeo-fury-joshua-pesaje",
+   "sport": "Boxeo",
+   "league": "Peso pesado",
+   "title": "Fury pesa 18 libras más que Joshua y le niega el saludo",
+   "summary": "En Cardiff, Tyson Fury marcó 270 libras y Anthony Joshua 252 en la víspera de su pelea por el título 'súper' vacante de la AMB.",
+   "body": [
+    "El pesaje en el Principality Stadium de Cardiff dejó tensión: Fury rechazó el apretón de manos que le ofreció Joshua y se le plantó de frente en el último careo, mientras el exmonarca prefirió hablarle al público.",
+    "La pelea, por el cinturón 'súper' vacante de los pesados de la AMB, va este viernes con la cartelera principal a las 6:00 p. m. de la costa este de EE. UU. Fury llega con récord de 36-2-1 (25 KO) y Joshua con 30-4 (27 KO).",
+    "En la misma velada, Deontay Wilder (221 libras) se mide a Martin Bakole, que dio 304 en la báscula."
+   ],
+   "source": "ESPN",
+   "url": "https://www.espn.com/boxing/story/_/id/50742747/tyson-fury-anthony-joshua-weigh-in",
+   "date": "2026-12-10",
+   "featured": true,
+   "img": "fotos/noticias/boxeo-fury-joshua-pesaje.jpg",
+   "img_credit": "pavelshelest75kg / Pixabay"
+  },
+  {
+   "id": "nfl-tnf-vikings-patriots-10-9",
+   "sport": "NFL",
+   "league": "NFL",
+   "title": "Los Vikings sobreviven 10-9 ante los Patriots en el jueves",
+   "summary": "Minnesota ganó su tercer juego seguido con una intercepción en los últimos 38 segundos y llegó a 10-3.",
+   "body": [
+    "Fue un duelo de defensas en Gillette Stadium. Jordan Mason anotó el único touchdown del juego con una carrera de 3 yardas en el tercer cuarto, y Will Reichard sumó un gol de campo de 57 en el último periodo.",
+    "Por New England, Andy Borregales metió tres goles de campo, incluido uno de 60 yardas, el más largo en la historia del estadio. Con 38 segundos por jugar, el novato Jacob Thomas interceptó a Tommy DeVito en la 41 de Minnesota y selló la victoria.",
+    "Kirk Cousins lanzó para 266 yardas con dos intercepciones y Justin Jefferson atrapó 7 pases para 83. Los Vikings quedaron 10-3 y los Patriots 7-6."
+   ],
+   "source": "NBC Sports (ProFootballTalk)",
+   "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/thursday-night-football-vikings-hold-on-for-10-9-win-over-patriots",
+   "date": "2026-12-10",
+   "featured": false
+  },
+  {
+   "id": "next-gen-landaluce-semis",
+   "sport": "Tenis",
+   "league": "Next Gen ATP Finals",
+   "title": "Landaluce supera a Blanch y se mete en semifinales",
+   "summary": "El español, primer preclasificado, ganó en tres sets y fue el primero en clasificar desde el Grupo Rojo en Reggio Calabria.",
+   "body": [
+    "Martín Landaluce venció a Darwin Blanch por 4-1, 4-2 y 4-3(4), sin ceder ninguna de las tres pelotas de quiebre que enfrentó. Es el tercer español en llegar a semifinales del torneo, después de Jaume Munar y Carlos Alcaraz.",
+    "En el otro duelo del grupo, Joel Schwaerzler derrotó a Federico Cina en cuatro sets (4-3, 4-3, 2-4, 4-1). El viernes, Schwaerzler y Blanch se juegan el segundo boleto a semifinales del Grupo Rojo."
+   ],
+   "source": "ATP Tour",
+   "url": "https://www.atptour.com/en/news/landaluce-blanch-cina-schwaerzler-next-gen-atp-finals-2026-thursday",
+   "date": "2026-12-10",
+   "featured": false,
+   "img": "fotos/noticias/next-gen-landaluce-semis.jpg",
+   "img_credit": "Felix1999 / Pixabay"
+  },
+  {
+   "id": "padel-finals-triay-lesion-coello-tapia",
+   "sport": "Pádel",
+   "league": "Premier Padel Finals",
+   "title": "Triay se lesiona en el adiós de Salazar; Coello y Tapia arrasan",
+   "summary": "Las Finales de Barcelona arrancaron con la retirada de Gemma Triay y la despedida de Ale Salazar, mientras los números uno avanzaron sin problemas.",
+   "body": [
+    "Gemma Triay se lastimó la pierna derecha cuando ella y Ale Salazar ganaban 3-2 ante Sofía Araújo y Marta Ortega, y la pareja tuvo que retirarse. Era el último partido de la carrera de Salazar, que recibió un homenaje en el Palau Sant Jordi.",
+    "Paula Josemaría y Bea González remontaron ante Alejandra Alonso y Marina Guinart (3-6, 6-0, 6-2) y enfrentarán a Araújo y Ortega el sábado. En el cuadro masculino, Coello y Tapia barrieron 6-1, 6-2 a Paquito Navarro y Martín Di Nenno, y chocarán en semifinales con Stupaczuk y Sanz, que eliminaron a Guerrero y Yanguas.",
+    "Las finales se juegan el domingo 13 de diciembre."
+   ],
+   "source": "Padel Addict",
+   "url": "https://www.padeladdict.com/las-finals-arrancan-con-lagrimas-gemma-se-lesiona-en-el-adios-de-salazar/",
+   "date": "2026-12-10",
+   "featured": false
+  },
+  {
+   "id": "lvbp-importados-cierre",
+   "sport": "Béisbol",
+   "league": "LVBP",
+   "featured": false,
+   "date": "2026-12-10",
+   "title": "Los equipos de la LVBP refuerzan sus bullpens para el cierre",
+   "summary": "Leones, Magallanes, Tiburones, Cardenales y Caribes sumaron lanzadores importados de cara a la recta final de la ronda regular.",
+   "body": [
+    "El Caracas, líder del campeonato, agregó al zurdo dominicano Marino Santy y al derecho estadounidense Cole Ayers, quien estuvo en la organización de los Yankees hasta 2025. Magallanes trajo al relevista dominicano Daison Acosta, que lanzó este año hasta en Triple-A.",
+    "La Guaira apostó por dos dominicanos: el derecho Leonardo Taveras, de mucho ponche pero con problemas de control, y el relevista Jerson Ramírez, con efectividad de 2.96 en su carrera en ligas menores.",
+    "Lara incorporó al derecho dominicano Melvin Adón, de 32 años, en lugar del estadounidense Brett García, y Anzoátegui sumó al relevista Henry Omaña, que dejó 3.98 de efectividad en 47 salidas en la Liga del Atlántico."
+   ],
+   "source": "El Nacional",
+   "url": "https://www.elnacional.com/2026/12/brazos-a-granel-los-equipos-de-la-lvbp-suman-importados-para-el-cierre-de-la-ronda-regular/",
+   "img": "fotos/noticias/lvbp-importados-cierre.jpg",
+   "img_credit": "FranciscoJavierCoradoR / Pixabay"
+  },
+  {
+   "id": "f1-v8-2030",
+   "sport": "F1",
+   "league": "Fórmula 1",
+   "featured": false,
+   "date": "2026-12-10",
+   "title": "La FIA confirma la vuelta de los motores V8 a la F1 en 2030",
+   "summary": "El Consejo Mundial del Motor aprobó en Shanghái el nuevo marco para las unidades de potencia de 2030.",
+   "body": [
+    "Los monoplazas volverán a montar un V8 de 2,1 litros turboalimentado con apoyo híbrido: un peso mínimo de 150 kilos, unos 100 kW de potencia eléctrica y otros 100 kW extra en un modo especial para adelantar. Todo funcionará con combustibles sostenibles avanzados.",
+    "El reglamento técnico definitivo del motor pasará por el Consejo Mundial en junio de 2027 y el del chasis quedará listo a finales de ese año. En la misma reunión se aprobó una superlicencia para los pilotos de Rally1 del Mundial de Rally desde 2027."
+   ],
+   "source": "Noticias SIN",
+   "url": "https://noticiassin.com/deportes/automovilismo/2026/12/10/la-fia-confirma-el-regreso-de-los-motores-v8-a-la-f1-en-2030-2186468"
+  },
+  {
+   "id": "mlb-sindicato-rechaza-154",
+   "sport": "Béisbol",
+   "league": "MLB",
+   "featured": false,
+   "date": "2026-12-10",
+   "title": "Los peloteros rechazan la temporada de 154 juegos que propuso MLB",
+   "summary": "El sindicato dijo que no a la oferta de la liga, atada a un tope y un piso salarial; la próxima cita es el 17 de diciembre.",
+   "body": [
+    "En la reunión de este jueves, las Grandes Ligas plantearon un calendario de 154 partidos, playoffs ampliados y salarios completos para los jugadores, pero amarrado a un sistema de tope y piso salarial. El sindicato rechazó formalmente la propuesta y sigue sin aceptar ese modelo.",
+    "Sí hubo avances en temas menores como reclamos, disciplina e investigaciones. Las partes volverán a verse el 17 de diciembre en la sede del sindicato en Nueva York, su última sesión pautada antes de las fiestas."
+   ],
+   "source": "USA TODAY Sports / Yahoo Sports",
+   "url": "https://sports.yahoo.com/mlb/articles/mlb-players-reject-proposal-shorten-182811589.html",
+   "img": "fotos/noticias/mlb-sindicato-rechaza-154.jpg",
+   "img_credit": "PublicDomainPictures / Pixabay"
+  },
+  {
+   "id": "lidom-gigantes-aguilas-9dic",
+   "sport": "Béisbol",
+   "league": "LIDOM",
+   "featured": false,
+   "date": "2026-12-09",
+   "title": "Gigantes y Águilas ganan duelos de remontada en LIDOM",
+   "summary": "San Francisco de Macorís venció 8-7 al Licey y las Águilas le ganaron 13-9 a los Toros en una noche de mucha ofensiva.",
+   "body": [
+    "En el Julián Javier, los Gigantes del Cibao borraron una desventaja de tres carreras con un séptimo inning explosivo. Noelvi Marte, Luis García Jr. y Deyvison De Los Santos se fueron para la calle, y Anderson Pilar sostuvo el 8-7 ante el Licey.",
+    "Las Águilas Cibaeñas llegaron a estar abajo 6-0 ante los Toros del Este, anotaron siete en el quinto y, tras perder de nuevo la ventaja, sentenciaron con seis en el octavo. Luis Liberato remolcó cuatro.",
+    "Con diez juegos por delante para cada equipo, Estrellas lidera (24-16), seguidas por Licey (22-18), Escogido (21-19) y Gigantes (20-20), que hoy ocupan el último cupo a la siguiente ronda."
+   ],
+   "source": "Cine Dominicano",
+   "url": "https://cinedominicano.com/resultados-lidom-9-diciembre-2026-56-carreras-catastrofico/",
+   "img": "fotos/noticias/lidom-gigantes-aguilas-9dic.jpg",
+   "img_credit": "paulbr75 / Pixabay"
+  },
+  {
+   "id": "next-gen-kumstat-semis",
+   "sport": "Tenis",
+   "league": "ATP",
+   "featured": false,
+   "date": "2026-12-10",
+   "title": "Kumstat es el primer semifinalista de las Next Gen Finals",
+   "summary": "El checo barrió 4-0, 4-1, 4-2 a Moïse Kouamé y aseguró su cupo con una jornada de anticipación.",
+   "body": [
+    "Jan Kumstat necesitó apenas 58 minutos para despachar a Kouamé en el Grupo Azul de Reggio Calabria y suma dos triunfos en dos presentaciones. El viernes cierra la fase de grupos ante el italiano Pierluigi Basile.",
+    "Rei Sakamoto se recuperó con un 4-3(2), 4-2, 4-1 sobre Basile y quedó 1-1, igual que Kouamé. Ambos se miden el viernes por el segundo boleto del grupo; las semifinales serán el sábado."
+   ],
+   "source": "ATP Tour",
+   "url": "https://www.atptour.com/en/news/kouame-kumstat-sakamoto-basile-next-gen-atp-finals-2026-thursday",
+   "img": "fotos/noticias/next-gen-kumstat-semis.jpg",
+   "img_credit": "memo124 / Pixabay"
+  },
+  {
+   "id": "lvbp-caribes-tigres-9dic",
+   "sport": "Béisbol",
+   "league": "LVBP",
+   "title": "Caribes aplastan a los Leones y los Tigres igualan la cima",
+   "summary": "Anzoátegui le pasó por encima 10-1 al Caracas y Aragua, con el mismo marcador ante Lara, quedó empatado en el primer lugar.",
+   "body": [
+    "En el Chico Carrasquel de Puerto La Cruz, los Caribes armaron un sexto inning de seis carreras con tres cuadrangulares: Gabriel González (de tres), Balbino Fuenmayor (de dos) y Rómer Cuadrado (solitario). Ganó el relevista Moisés Díaz y perdió el abridor Wilkel Hernández.",
+    "En Maracay, los Tigres anotaron nueve veces entre el sexto y el séptimo para vencer 10-1 a los Cardenales. Leobaldo Piña la sacó con dos a bordo y Ezequiel Tovar se estrenó con tres hits. Carlos Guzmán (3-0) se apuntó la victoria.",
+    "Así, Leones y Tigres comparten el liderato con 26-17, mientras Lara queda tercero a tres juegos."
+   ],
+   "source": "El Emergente",
+   "url": "https://elemergente.com/2026/12/asi-va-la-lvbp-resultados-del-miercoles-posiciones-transmisiones-de-tv-y-pitchers-para-este-jueves-10-de-diciembre-2026.html",
+   "date": "2026-12-09",
+   "featured": false,
+   "img": "fotos/noticias/lvbp-caribes-tigres-9dic.jpg",
+   "img_credit": "cindydangerjones / Pixabay"
+  },
+  {
+   "id": "ucl-arsenal-real-madrid-j6",
+   "sport": "Fútbol",
+   "league": "Champions League",
+   "title": "Doblete de Mbappé y el Real Madrid tumba al Arsenal en Londres",
+   "summary": "El Madrid ganó 4-2 en el Emirates y es el primer clasificado directo a octavos con pleno de 18 puntos.",
+   "body": [
+    "El conjunto blanco golpeó de entrada: Mbappé marcó al minuto 2 y Yan Diomande amplió al 4. Ødegaard descontó, pero Mbappé volvió a anotar al 18 y Bellingham puso el 4-1 antes del descanso. Gyökeres, de cabeza, firmó el 2-4 definitivo para los Gunners.",
+    "Mbappé ha marcado en las seis jornadas de esta Champions y suma ocho goles. Con el triunfo, el Madrid cortó una racha de 20 partidos sin perder del Arsenal en el torneo y ya tiene asegurado un puesto entre los ocho primeros."
+   ],
+   "source": "Real Madrid CF",
+   "url": "https://www.realmadrid.com/en-US/news/football/first-team/reports/cronica-arsenal-real-madrid-j6-champions-09-12-2026",
+   "date": "2026-12-09",
+   "featured": false,
+   "img": "fotos/noticias/ucl-arsenal-real-madrid-j6.jpg",
+   "img_credit": "StockSnap / Pixabay"
+  },
+  {
+   "id": "ucl-liverpool-porto-j6",
+   "sport": "Fútbol",
+   "league": "Champions League",
+   "title": "El Porto remonta en Anfield y le gana 2-1 al Liverpool",
+   "summary": "Wirtz adelantó a los Reds, pero Pepê y Borja Sainz le dieron la vuelta al partido en los últimos diez minutos.",
+   "body": [
+    "Florian Wirtz abrió el marcador al minuto 60 tras una contra. El Porto igualó al 80 con un remate de Pepê que se desvió y, a un minuto del final, Borja Sainz aprovechó un rebote de Alisson para el 1-2.",
+    "Es la primera victoria del Porto sobre el Liverpool en 11 enfrentamientos. Los ingleses, que remataron 21 veces, se quedaron con las ganas de llegar a 15 puntos a falta de dos jornadas."
+   ],
+   "source": "The Analyst (Opta)",
+   "url": "https://theanalyst.com/articles/liverpool-vs-porto-stats-champions-league-december-2026",
+   "date": "2026-12-09",
+   "featured": false,
+   "img": "fotos/noticias/ucl-liverpool-porto-j6.jpg",
+   "img_credit": "MustangJoe / Pixabay"
+  },
+  {
+   "id": "lidom-estrellas-escogido-9dic",
+   "sport": "Béisbol",
+   "league": "LIDOM",
+   "title": "Las Estrellas remontan ante el Escogido y siguen en la cima",
+   "summary": "Los Orientales vencieron 11-8 a los Leones en el Quisqueya y llegaron a 24-16.",
+   "body": [
+    "Fernando Tatis Jr. y Marco Luciano conectaron tres hits cada uno, Robinson Canó remolcó dos con un doble y Rodolfo Castro empujó otras dos en el sexto. El Escogido cometió tres errores en un juego de 13 hits por bando.",
+    "Felipe de la Cruz se llevó la victoria, Ángel Sánchez cargó con la derrota y Gregory Santos consiguió su primer salvamento. El Escogido queda 21-19, a tres juegos de los líderes."
+   ],
+   "source": "Acento",
+   "url": "https://acento.com.do/deportes/estrellas-derrotan-11-8-al-escogido-y-se-afianzan-en-el-primer-lugar-9805499.html",
+   "date": "2026-12-09",
+   "featured": false,
+   "img": "fotos/noticias/lidom-estrellas-escogido-9dic.jpg",
+   "img_credit": "paulbr75 / Pixabay"
+  },
+  {
+   "id": "nfl-tyreek-hill-suspension",
+   "sport": "NFL",
+   "league": "NFL",
+   "title": "La NFL suspende a Tyreek Hill por el resto de la temporada",
+   "summary": "El receptor, agente libre, no podrá participar en actividades de ningún equipo hasta después del Super Bowl por violar la política de conducta personal.",
+   "body": [
+    "La liga anunció el miércoles la sanción, que incluye los playoffs. Hill puede firmar con cualquier equipo, pero no podrá entrenar ni jugar hasta que termine la campaña. La decisión llega después de que un jurado civil en Miami lo encontró responsable en un caso de agresión en noviembre.",
+    "Hill, de 33 años, no juega desde la lesión de rodilla que sufrió con Miami en septiembre de 2025; los Dolphins lo dejaron libre en marzo. En su carrera con Kansas City y Miami suma más de 11.000 yardas y 83 touchdowns."
+   ],
+   "source": "NFL.com",
+   "url": "https://www.nfl.com/news/free-agent-wr-tyreek-hill-suspended-for-rest-of-2026-season-for-violating-personal-conduct-policy",
+   "date": "2026-12-09",
+   "featured": false,
+   "img": "fotos/noticias/nfl-tyreek-hill-suspension.jpg",
+   "img_credit": "royharryman / Pixabay"
+  },
+  {
+   "id": "next-gen-finals-dia-1",
+   "sport": "Tenis",
+   "league": "ATP",
+   "title": "Landaluce y Blanch arrancan con triunfo en las Next Gen Finals",
+   "summary": "El español y el estadounidense ganaron en el Grupo Rojo en el arranque del torneo sub-20 en Reggio Calabria.",
+   "body": [
+    "Martín Landaluce, primer sembrado, despachó a Joel Schwaerzler en tres sets cortos (4-1, 4-2, 4-2). Darwin Blanch remontó ante el italiano Federico Cina y ganó en cuatro sets.",
+    "En el Grupo Azul, Moïse Kouamé necesitó cinco sets para superar a Pierluigi Basile, y Jan Kumstat sorprendió a Rei Sakamoto con un 4-1, 4-1, 4-1. El torneo sigue hasta el 13 de diciembre."
+   ],
+   "source": "ATP Tour",
+   "url": "https://www.atptour.com/en/news/next-gen-atp-finals-2026-results",
+   "date": "2026-12-09",
+   "featured": false,
+   "img": "fotos/noticias/next-gen-finals-dia-1.jpg",
+   "img_credit": "MOHANN / Pixabay"
+  },
   {
    "id": "lvbp-keibert-ruiz-leones",
    "sport": "Béisbol",
    "league": "LVBP",
-   "featured": true,
+   "featured": false,
    "date": "2026-12-09",
    "title": "Keibert Ruiz se une a los Leones para el cierre de temporada",
    "summary": "El receptor de los Nacionales de Washington reforzará al Caracas y se suma a un lineup repleto de grandeligas.",
@@ -21,7 +312,7 @@
    "id": "ucl-barcelona-city-j6",
    "sport": "Fútbol",
    "league": "Champions League",
-   "featured": true,
+   "featured": false,
    "date": "2026-12-08",
    "title": "El Barcelona vence 2-1 al City y el Bayern cae en casa",
    "summary": "Fermín López y Raphinha le dieron el triunfo al Barça ante el Manchester City en la sexta fecha, en una noche donde el Slavia de Praga sorprendió 5-3 en Múnich.",
@@ -37,7 +328,7 @@
    "id": "boxeo-fury-joshua-ultima-conferencia",
    "sport": "Boxeo",
    "league": "Boxeo",
-   "featured": true,
+   "featured": false,
    "date": "2026-12-09",
    "title": "Fury gana el sorteo y saldrá de último al ring ante Joshua",
    "summary": "En la última conferencia antes de la pelea en Cardiff, una moneda decidió el orden de entrada: Tyson Fury caminará segundo.",
@@ -128,21 +419,6 @@
    ],
    "source": "Acento",
    "url": "https://acento.com.do/deportes/asi-va-lidom-estrellas-mantienen-el-primer-lugar-licey-se-afianza-en-segundo-y-toros-blanquean-a-las-aguilas-9804774.html"
-  },
-  {
-   "id": "mlb-lockout-negociacion",
-   "sport": "Béisbol",
-   "league": "MLB",
-   "featured": false,
-   "date": "2026-12-08",
-   "title": "MLB y el sindicato vuelven a la mesa este jueves",
-   "summary": "Será la primera reunión desde el inicio del cierre patronal; hay otra sesión pautada para el 17 de diciembre.",
-   "body": [
-    "Las Grandes Ligas y el sindicato de jugadores retomarán las conversaciones laborales este jueves en la oficina del comisionado, según AP. Es el primer encuentro formal desde que los dueños decretaron el cierre patronal tras el vencimiento del convenio el 1 de diciembre.",
-    "El gran punto de choque sigue siendo económico: la liga exige un tope salarial con piso, mientras que los peloteros insisten en que no aceptarán ese sistema. Ya hay una segunda sesión fijada para el 17 de diciembre."
-   ],
-   "source": "AP / FOX Sports",
-   "url": "https://www.foxsports.com/articles/mlb/major-league-baseball-and-union-to-resume-labor-talks-on-thursday-for-first-time-since-lockout"
   },
   {
    "id": "lvbp-leones-santy",
@@ -332,82 +608,6 @@
    "featured": false
   },
   {
-   "id": "betis-atletico-11-goles",
-   "sport": "Fútbol",
-   "league": "LaLiga",
-   "title": "Locura en el Metropolitano: el Betis le gana 6-5 al Atlético",
-   "summary": "Once goles, dos remontadas y un doblete de Abde en el descuento. Barcelona aprovecha y se escapa en la cima.",
-   "body": [
-    "El Real Betis firmó una de las noches más locas de la temporada: ganó 6-5 en casa del Atlético de Madrid. Los rojiblancos llegaron a ir 2-0 arriba, los verdiblancos dieron vuelta el marcador hasta el 2-4 y el Atlético volvió a ponerse por delante 5-4.",
-    "El final fue de infarto: Troy Parrott empató 5-5 y Abde, con su segundo gol de la noche, ganó el partido en el tiempo de descuento.",
-    "En la misma jornada el Barcelona goleó 4-1 al Celta y el Real Madrid, con diez hombres, empató 1-1 con el Athletic. Con esos resultados el Barça se fue a ocho puntos de ventaja en el liderato."
-   ],
-   "source": "LALIGA",
-   "url": "https://www.laliga.com/es-GB",
-   "date": "2026-12-06",
-   "featured": false
-  },
-  {
-   "id": "chelsea-liverpool",
-   "sport": "Fútbol",
-   "league": "Premier League",
-   "title": "El Chelsea de Xabi Alonso aplasta 3-0 al Liverpool",
-   "summary": "Además: el Aston Villa remonta tres goles al Crystal Palace y Tottenham frena al Arsenal.",
-   "body": [
-    "El Chelsea de Xabi Alonso le pasó por encima al Liverpool: 3-0 en Stamford Bridge, su victoria más amplia en liga sobre los Reds en 21 años.",
-    "La jornada dejó otras historias: el Aston Villa iba perdiendo 0-3 ante el Crystal Palace y rescató un empate 3-3; el Sunderland ganó el derbi en casa del Newcastle (0-1), y el Tottenham empató 1-1 con el Arsenal."
-   ],
-   "source": "World in Sport",
-   "url": "https://worldinsport.com/premier-league-weekend-round-up-5-6-december-2026/",
-   "date": "2026-12-06",
-   "featured": false
-  },
-  {
-   "id": "serie-a-j14",
-   "sport": "Fútbol",
-   "league": "Serie A",
-   "title": "La Lazio empata pero sigue líder; Juve y Milan ganan",
-   "summary": "Jashari le dio el triunfo al Milan en el minuto 83 y la Juventus goleó 4-0 al Udinese.",
-   "body": [
-    "La Lazio de Gennaro Gattuso empató 2-2 con el Atalanta en el Olímpico y conservó el primer lugar de la Serie A.",
-    "Sus perseguidores no perdonaron: la Juventus goleó 4-0 al Udinese y el Milan venció 1-0 al Parma con un gol de Jashari al minuto 83. Otro resultado llamativo de la fecha 14: el Frosinone le empató 4-4 al Inter, y el Lecce sorprendió 1-0 en Nápoles."
-   ],
-   "source": "Lazionews24",
-   "url": "https://www.lazionews24.com/risultati-serie-a-2026-27/",
-   "date": "2026-12-06",
-   "featured": false
-  },
-  {
-   "id": "bundesliga-j12",
-   "sport": "Fútbol",
-   "league": "Bundesliga",
-   "title": "Elversberg le hace cinco al Stuttgart y el Dortmund gana el derbi del Ruhr",
-   "summary": "Guirassy decidió en Gelsenkirchen; el Bayern sumó otra victoria ante el Paderborn.",
-   "body": [
-    "El recién ascendido Elversberg dio el golpe de la jornada 12 de la Bundesliga: 5-2 al VfB Stuttgart, con doblete de Futkeu.",
-    "El Borussia Dortmund ganó 1-0 el derbi en casa del Schalke con gol de Serhou Guirassy, y el Bayern Múnich venció 1-0 al Paderborn el viernes. El Mainz sorprendió 1-3 al RB Leipzig."
-   ],
-   "source": "Bundesliga.com",
-   "url": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
-   "date": "2026-12-06",
-   "featured": false
-  },
-  {
-   "id": "ligue1-j13",
-   "sport": "Fútbol",
-   "league": "Ligue 1",
-   "title": "El PSG gana en Toulouse y se va ocho puntos arriba",
-   "summary": "El Marsella derrotó al Niza y se mete en el podio. Rennes y Brest regalaron un 4-3.",
-   "body": [
-    "El Paris Saint-Germain ganó 2-0 en Toulouse y quedó como líder en solitario de la Ligue 1 con 32 puntos, ocho más que sus perseguidores tras la fecha 13.",
-    "El Olympique de Marsella venció 1-0 al Niza y subió al podio, el Lyon ganó 1-2 en Troyes y el Rennes se impuso 4-3 al Brest en el partido más emocionante del fin de semana."
-   ],
-   "source": "PSG.fr",
-   "url": "https://www.psg.fr/content/les-resultats-de-la-13e-journee-de-ligue-1-2026-2027",
-   "date": "2026-12-06",
-   "featured": false
-  },
-  {
    "id": "mls-finales-conf",
    "sport": "Fútbol",
    "league": "MLS",
@@ -420,21 +620,6 @@
    "source": "MLSsoccer.com",
    "url": "https://www.mlssoccer.com/playoffs/2026/bracket/",
    "date": "2026-12-07",
-   "featured": false
-  },
-  {
-   "id": "futve-final-ida",
-   "sport": "Fútbol",
-   "league": "Liga FUTVE",
-   "title": "Carabobo da el primer golpe en la final absoluta",
-   "summary": "Ganó 0-1 en Pueblo Nuevo con gol de Neira. La vuelta es el sábado 12 en el Misael Delgado.",
-   "body": [
-    "El Carabobo FC sacó ventaja en la ida de la final absoluta de la Liga FUTVE: le ganó 0-1 al Deportivo Táchira en el Polideportivo de Pueblo Nuevo, con gol de Neira al minuto 38.",
-    "La serie se define el sábado 12 de diciembre en el estadio Misael Delgado de Valencia, donde el Carabobo buscará cerrar el título ante su gente."
-   ],
-   "source": "Wikipedia (Liga FUTVE 2026)",
-   "url": "https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Venezuela_2026",
-   "date": "2026-12-05",
    "featured": false
   },
   {
@@ -464,82 +649,6 @@
    ],
    "source": "El Emergente",
    "url": "https://elemergente.com/2026/12/transacciones-la-octava-semana-de-la-lvbp-cierra-con-11-movimientos.html",
-   "date": "2026-12-07",
-   "featured": false
-  },
-  {
-   "id": "nfl-semana13",
-   "sport": "NFL",
-   "league": "NFL",
-   "title": "Los Patriots tumban a los Bills con Tommy DeVito",
-   "summary": "Los Browns golean a los Bengals y la pelea por el último boleto de la AFC está al rojo vivo.",
-   "body": [
-    "Los New England Patriots le ganaron 26-24 a los Buffalo Bills, mejor equipo de la AFC, con Tommy DeVito como quarterback.",
-    "Los Cleveland Browns aplastaron 27-10 a los Cincinnati Bengals. Patriots y Browns quedaron con marca de 7-5 y se perfilan para pelear el último boleto de playoffs de la AFC.",
-    "Otros resultados del domingo: los Bears vencieron 27-9 a los Jaguars, los Cardinals le ganaron 39-38 a los Eagles y los Broncos golearon 41-10 a los Dolphins."
-   ],
-   "source": "Bleacher Report",
-   "url": "https://bleacherreport.com/articles/25542407-nfl-playoff-picture-2026-week-14-standings-super-bowl-odds-wild-card-bracket-hunt",
-   "date": "2026-12-07",
-   "featured": false
-  },
-  {
-   "id": "nba-domingo",
-   "sport": "NBA",
-   "league": "NBA",
-   "title": "Anthony Davis lidera a los Wizards ante los Knicks",
-   "summary": "Los Lakers ganan en Oklahoma; Wagner hace 37 y el Magic suma cuatro seguidas.",
-   "body": [
-    "Anthony Davis anotó 37 puntos y tomó 16 rebotes para que los Washington Wizards le ganaran 115-112 a los New York Knicks. Fue la primera victoria del entrenador interino Adam Caporn y alargó la mala racha de los campeones.",
-    "Los Lakers vencieron 117-113 al Thunder en Oklahoma City con 27 puntos de Luka Doncic y 26 de Austin Reaves. El Orlando Magic ganó 118-105 en Cleveland con 37 de Franz Wagner, y los Rockets de Alperen Sengun sumaron su sexta victoria seguida."
-   ],
-   "source": "NBA.com",
-   "url": "https://www.nba.com/game/was-vs-nyk-0022601208",
-   "date": "2026-12-06",
-   "featured": false
-  },
-  {
-   "id": "f1-abu-dhabi",
-   "sport": "F1",
-   "league": "Fórmula 1",
-   "title": "Verstappen cierra la temporada ganando en Abu Dabi",
-   "summary": "Adelantó a Piastri en la penúltima vuelta. Antonelli, ya campeón del mundo, completó el podio.",
-   "body": [
-    "Max Verstappen ganó el Gran Premio de Abu Dabi, última carrera de 2026, tras pasar a Oscar Piastri en la penúltima vuelta. Kimi Antonelli, el nuevo campeón del mundo, terminó tercero con Mercedes.",
-    "Fue una victoria emotiva para el neerlandés: la última junto a su ingeniero de carrera de siempre, Gianpiero Lambiase. Después de la carrera, una sanción a Lando Norris generó polémica en la pelea por el tercer lugar del campeonato de constructores."
-   ],
-   "source": "Formula1.com",
-   "url": "https://www.formula1.com/en/latest/article/abu-dhabi-lowdown-all-the-key-moments-as-verstappen-seals-sublime-victory-and-mclaren-lose-teams-p3.7CvenqkACoQ1P8XXZoxWhE",
-   "date": "2026-12-06",
-   "featured": false
-  },
-  {
-   "id": "boxeo-benavidez",
-   "sport": "Boxeo",
-   "league": "Boxeo",
-   "title": "Benavidez noquea a Cieślak y unifica títulos",
-   "summary": "Conah Walker sorprendió a Alexis Rocha y Vergil Ortiz Jr. ganó en su debut en peso mediano.",
-   "body": [
-    "David Benavidez detuvo a Michał Cieślak en el tercer asalto en Glendale, Arizona, y unificó cinturones. Tras la pelea pidió enfrentar a Jai Opetaia.",
-    "En la misma noche, Conah Walker noqueó en dos asaltos a Alexis Rocha, y Vergil Ortiz Jr. venció por decisión mayoritaria a Brian Mendoza en su debut en el peso mediano."
-   ],
-   "source": "BoxingScene",
-   "url": "https://www.boxingscene.com/results",
-   "date": "2026-12-06",
-   "featured": false
-  },
-  {
-   "id": "redbull-esports",
-   "sport": "Red Bull",
-   "league": "Red Bull Sports",
-   "title": "Red Bull Home Ground: la final mundial de VALORANT llega a Los Ángeles",
-   "summary": "Diez equipos se juegan 100.000 dólares del 10 al 13 de diciembre. En Barcelona, Karmine Corp terminó invicto.",
-   "body": [
-    "La final mundial de Red Bull Home Ground reúne a los mejores equipos de VALORANT en Los Ángeles del 10 al 13 de diciembre, con una bolsa de 100.000 dólares.",
-    "El 5 de diciembre, en Barcelona, se jugó Red Bull League of Its Own de League of Legends: Karmine Corp fue el único equipo invicto, con victorias sobre Movistar KOI y T1."
-   ],
-   "source": "Red Bull",
-   "url": "https://www.redbull.com/int-en/event-series/red-bull-home-ground",
    "date": "2026-12-07",
    "featured": false
   }

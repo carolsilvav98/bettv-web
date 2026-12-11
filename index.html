@@ -39,18 +39,18 @@ p{margin:0}
 .demo{background:var(--sky);color:var(--ink);font-size:13px;font-weight:600;text-align:center;padding-block:5px}
 
 /* Cabecera */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(5,13,43,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:linear-gradient(100deg,#e3f1fc 0%,#cfe6fa 38%,#a9d3f5 72%,#6fb3ea 100%);border-bottom:1px solid rgba(15,63,174,.25);box-shadow:0 6px 24px -12px rgba(5,13,43,.6)}
 .top .wrap{display:flex;align-items:center;gap:32px;height:68px}
 .brand{display:flex;align-items:center;gap:8px;flex:none}
 .brand img{height:34px;width:auto}
-.brand img.w{height:28px;filter:brightness(0) invert(1)}
+.brand img.w{height:28px}
 .brand-txt{font:900 30px/1 var(--display);letter-spacing:.01em}.brand-txt i{color:var(--sky);font-style:normal}
 .nav{display:flex;gap:26px;font-weight:600;font-size:15px;flex:1;min-width:0}
-.nav a{color:var(--muted);padding-block:6px;border-bottom:2px solid transparent;white-space:nowrap}
-.nav a:hover,.nav a.on{color:var(--white);border-color:var(--sky)}
+.nav a{color:#2d4a7a;padding-block:6px;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover,.nav a.on{color:var(--ink);border-color:var(--cobalt)}
 .nav .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--live);margin-right:7px;vertical-align:1px}
-.login{flex:none;background:var(--white);color:var(--ink);font-weight:700;font-size:14px;padding:9px 20px;border-radius:999px}
-.login:hover{background:var(--sky)}
+.login{flex:none;background:var(--midnight);color:var(--white);font-weight:700;font-size:14px;padding:9px 20px;border-radius:999px}
+.login:hover{background:var(--cobalt)}
 @media(max-width:760px){
   .top .wrap{flex-wrap:wrap;height:auto;gap:4px 16px;padding-block:10px 4px}
   .brand{order:1;margin-right:auto}.login{order:2;padding:7px 16px}
@@ -190,6 +190,101 @@ p{margin:0}
 .reader .cred a{color:var(--cobalt);font-weight:700}
 .rx{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:rgba(5,13,43,.8);color:#fff;font-size:24px;z-index:2}
 
+/* Publicidad */
+.ad{display:grid;place-items:center;text-align:center;border:1.5px dashed rgba(150,205,255,.35);border-radius:10px;background:repeating-linear-gradient(135deg,rgba(120,180,255,.05) 0 14px,transparent 14px 28px);color:var(--muted);position:relative;margin-inline:auto;width:100%}
+.ad::before{content:"Publicidad";position:absolute;top:6px;left:10px;font-size:11px;font-weight:600;letter-spacing:.04em;opacity:.8}
+.ad b{display:block;font:800 18px/1.1 var(--display);text-transform:uppercase;color:var(--white);letter-spacing:.02em}
+.ad span{font-size:13px}
+.ad-lb{max-width:970px;aspect-ratio:970/90;min-height:90px}
+.ad-bb{max-width:970px;aspect-ratio:970/250}
+.ad-mr{max-width:300px;aspect-ratio:300/250;margin-top:22px}
+.news .ad,.ad-band2 .ad{border-color:rgba(15,63,174,.3);background:repeating-linear-gradient(135deg,rgba(15,63,174,.05) 0 14px,transparent 14px 28px);color:var(--muted-ink)}
+.news .ad b,.ad-band2 .ad b{color:var(--ink)}
+.ad .sm{display:none}
+.ad-band{padding-block:0 26px}
+.ad-band2{background:var(--ice);padding-block:0 52px}
+@media(max-width:620px){.ad-lb{aspect-ratio:320/100;max-width:320px}.ad-lb .lg{display:none}.ad-lb .sm{display:inline}.ad-bb{aspect-ratio:300/250;max-width:300px}.ad-bb .lg{display:none}.ad-bb .sm{display:inline}}
+
+
+/* Barra de deportes */
+.sbar{background:var(--midnight);border-top:1px solid rgba(15,63,174,.35)}
+.sbar .wrap{height:auto!important;flex-wrap:nowrap!important;padding-block:7px!important;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:7px}
+.sbar .wrap::-webkit-scrollbar{display:none}
+.sbar a{flex:none;font-size:13px;font-weight:600;color:var(--muted);padding:5px 12px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.sbar a:hover{color:var(--white);border-color:var(--line)}
+.sbar a.on{background:var(--sky);color:var(--ink)}
+
+/* Marcadores */
+.scores .sec-h small{text-transform:none;letter-spacing:0}
+.scores{padding-block:0 40px;scroll-margin-top:120px}
+.sc-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:12px;overflow-x:auto;margin-top:14px;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--cobalt) transparent}
+.sc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px;min-width:0}
+.sc a.sc-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;color:var(--muted)}
+.sc a.sc-top:hover{color:var(--sky)}
+.sc .ln{display:flex;justify-content:space-between;gap:10px;font-weight:500;font-size:15px}
+.sc .ln b{font:800 22px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--muted)}
+.sc .ln.w{font-weight:700}.sc .ln.w b{color:var(--white)}
+.sc .fin{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--muted)}
+.sc .nt{font-size:12px;color:var(--sky)}
+
+/* Página de deporte */
+.sp-hero{position:relative;min-height:230px;display:flex;align-items:flex-end;overflow:hidden;background:var(--cobalt)}
+.sp-hero img,.sp-hero svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,13,43,.15),rgba(5,13,43,.92))}
+.sp-hero .wrap{position:relative;z-index:1;width:100%;padding-block:28px 24px}
+.sp-hero h1{font-size:clamp(48px,7vw,92px);font-weight:900;text-transform:uppercase;line-height:.9}
+.sp-hero p{color:#d4e6fb;margin-top:8px}
+.sp-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;padding-block:28px 56px}
+@media(max-width:980px){.sp-body{grid-template-columns:minmax(0,1fr)}}
+.sp-body h2{font-size:28px;text-transform:uppercase;margin-bottom:12px}
+.sp-body section+section{margin-top:34px}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;border-top:1px solid var(--line);padding-top:8px;color:var(--muted)}
+.tot b{color:var(--white)}
+.tot .chip2{background:rgba(88,180,241,.16);color:var(--sky);font-weight:700;padding:2px 9px;border-radius:999px;font-size:12px}
+.res{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.res li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line)}
+.res li:last-child{border-bottom:0}
+.res .t1{text-align:right}.res .t1,.res .t2{font-weight:500}
+.res .w{font-weight:800}
+.res .sco{font:800 22px/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.res small{grid-column:1/-1;font-size:12px;color:var(--muted);text-align:center;margin-top:-4px}
+.facts2{display:grid;gap:10px}
+.fact{background:linear-gradient(160deg,rgba(42,127,224,.22),rgba(15,63,174,.06));border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fact p{font-size:15px;line-height:1.45}
+.fact a{display:inline-block;margin-top:6px;font-size:12px;color:var(--sky);font-weight:600}
+.empty2{color:var(--muted);font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.sp-news{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sp-news a{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;cursor:pointer}
+.sp-news .ph{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden}
+.sp-news .ph img,.sp-news .ph svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp-news b{font-size:15px;line-height:1.3;display:block}
+.sp-news span{font-size:12px;color:var(--sky);font-weight:600}
+
+/* Anuncios de ejemplo (marcas ficticias) */
+.adx{position:relative;overflow:hidden;border-radius:10px;margin-inline:auto;width:100%;display:flex;align-items:center;color:#fff;isolation:isolate;box-shadow:0 10px 30px -14px rgba(0,0,0,.6)}
+.adx .lab{position:absolute;top:6px;right:9px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:4px;z-index:2}
+.adx svg.bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.adx h4{margin:0;font:900 clamp(20px,2.6vw,34px)/.95 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.adx p{margin:0;font-size:clamp(12px,1.2vw,15px);font-weight:600;opacity:.95}
+.adx .cta{flex:none;font-weight:800;font-size:13px;padding:8px 16px;border-radius:999px;background:#fff;white-space:nowrap}
+.adx-lb{max-width:970px;aspect-ratio:970/90;min-height:90px;padding:0 22px;gap:18px;background:linear-gradient(100deg,#3a1406,#7a2e08 45%,#c77b12)}
+.adx-lb .txt{flex:1;display:flex;align-items:center;gap:18px;min-width:0}
+.adx-lb .cta{color:#5a2006}
+.adx-mr{max-width:300px;aspect-ratio:300/250;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:18px;gap:8px;background:linear-gradient(160deg,#ffd23f,#f39a1e 60%,#d4521a);color:#3b1606}
+.adx-mr h4{font-size:30px}.adx-mr .cta{background:#3b1606;color:#ffd23f}
+.adx-bb{max-width:970px;aspect-ratio:970/250;padding:0 clamp(18px,4vw,48px);gap:24px;background:linear-gradient(110deg,#00205b,#0047ab 55%,#00a3e0)}
+.adx-bb .txt{flex:1;display:grid;gap:8px}
+.adx-bb h4{font-size:clamp(28px,4.4vw,58px)}
+.adx-bb .cta{color:#00205b;font-size:15px;padding:11px 22px}
+.adx-sp{max-width:340px;aspect-ratio:300/250;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;gap:8px;background:radial-gradient(circle at 50% 30%,#2f6b3a,#123a1d 70%)}
+.adx-sp h4{font-size:32px}.adx-sp .cta{color:#123a1d}
+.adx-note{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+@media(max-width:620px){
+  .adx-lb{aspect-ratio:320/100;max-width:320px;padding:0 14px}.adx-lb .cta,.adx-lb .ic2{display:none}.adx-lb h4{font-size:22px}
+  .adx-bb{aspect-ratio:300/250;max-width:320px;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px}.adx-bb h4{font-size:30px}
+}
+
 /* Programas */
 .shows{background:linear-gradient(180deg,var(--cobalt),var(--night) 88%);padding-block:52px 60px;scroll-margin-top:68px}
 .shows .sec-h small{color:#cfe3fa}
@@ -262,10 +357,12 @@ p{margin:0}
     <nav class="nav" aria-label="Principal">
       <a href="#en-vivo"><i class="dot"></i>En vivo</a>
       <a href="#pronosticos">Pronósticos</a>
+      <a href="#marcadores">Marcadores</a>
       <a href="#noticias">Noticias</a>
       <a href="#programas">Programas</a>
     </nav>
   </div>
+  <nav class="sbar" aria-label="Deportes"><div class="wrap" id="sbar"></div></nav>
 </header>
 
 <main id="home">
@@ -277,6 +374,11 @@ p{margin:0}
     <div class="pick-row" id="pick-row" tabindex="0" aria-label="Pronósticos de los partidos del día"></div>
     <p class="pick-note" id="pick-note"></p>
   </section>
+
+  <div class="wrap ad-band"><div class="adx adx-lb" role="complementary" aria-label="Publicidad de ejemplo"><span class="lab">Publicidad · ejemplo</span>
+<svg class="bg" viewBox="0 0 970 90" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff" opacity=".07"><circle cx="880" cy="-20" r="120"/><circle cx="700" cy="120" r="90"/></g></svg>
+<div class="txt"><svg class="ic2" width="34" height="74" viewBox="0 0 34 74" aria-hidden="true"><path d="M12 2h10v12c0 6 10 10 10 22v32a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V36c0-12 10-16 10-22z" fill="#2a0e04" stroke="#f6c453" stroke-width="2"/><rect x="5" y="40" width="24" height="18" rx="2" fill="#f6c453"/><text x="17" y="53" font-size="8" font-weight="800" text-anchor="middle" fill="#5a2006">TEPUY</text></svg>
+<div><h4>Malta Tepuy</h4><p>La energía de la tribuna, bien fría en cada inning</p></div></div><span class="cta">Pídela ya</span></div></div>
 
   <section class="live wrap" id="en-vivo" aria-label="Señal en vivo">
     <div class="live-grid">
@@ -302,13 +404,21 @@ p{margin:0}
     </div>
   </section>
 
+  <section class="scores wrap" id="marcadores" aria-labelledby="t-sc">
+    <div class="sec-h"><h2 id="t-sc">Marcadores <small id="sc-upd">Resultados más recientes</small></h2></div>
+    <div class="sc-row" id="sc-row" tabindex="0" aria-label="Resultados recientes"></div>
+  </section>
+
   <section class="news" id="noticias" aria-labelledby="t-news">
     <div class="wrap">
       <div class="sec-h"><h2 id="t-news">Noticias del día <small id="news-upd">Cargando noticias…</small></h2>
         <div class="chips nchips" id="nchips" role="group" aria-label="Filtrar noticias por deporte"></div></div>
       <div class="news-grid">
         <article class="lead" id="lead"></article>
-        <ul class="feed" id="feed"></ul>
+        <div><ul class="feed" id="feed"></ul>
+        <div class="adx adx-mr" role="complementary" aria-label="Publicidad de ejemplo"><span class="lab">Publicidad · ejemplo</span>
+<svg class="bg" viewBox="0 0 300 250" aria-hidden="true"><ellipse cx="220" cy="70" rx="95" ry="58" fill="#fff4c9" opacity=".9"/><ellipse cx="220" cy="70" rx="95" ry="58" fill="none" stroke="#c9741a" stroke-width="6"/><path d="M135 68q85 22 170 0" stroke="#3f8f3a" stroke-width="12" fill="none"/><path d="M140 62q80 16 160 0" stroke="#fffbe8" stroke-width="7" fill="none"/></svg>
+<h4>Arepera<br>El Jonrón</h4><p>2×1 en reina pepiada los días de juego</p><span class="cta">Ver menú</span></div></div>
       </div>
     </div>
   </section>
@@ -316,6 +426,10 @@ p{margin:0}
   <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Noticia" hidden>
     <article><button class="rx" id="rclose" type="button" aria-label="Cerrar">×</button><div id="rbody"></div></article>
   </div>
+
+  <div class="ad-band2"><div class="wrap"><div class="adx adx-bb" role="complementary" aria-label="Publicidad de ejemplo"><span class="lab">Publicidad · ejemplo</span>
+<svg class="bg" viewBox="0 0 970 250" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" opacity=".18" stroke-width="3"><path d="M760 200a70 70 0 0 1 140 0"/><path d="M730 200a100 100 0 0 1 200 0"/><path d="M700 200a130 130 0 0 1 260 0"/></g><circle cx="830" cy="200" r="16" fill="#ffd23f"/></svg>
+<div class="txt"><h4>LlanoNet 5G</h4><p>Mira a tu equipo en vivo, sin cortes, desde cualquier parte de Venezuela</p></div><span class="cta">Activa tu plan</span></div><p class="adx-note">Marcas ficticias, solo para mostrar cómo se verían los anuncios.</p></div></div>
 
   <section class="shows" id="programas" aria-labelledby="t-shows">
     <div class="wrap">
@@ -326,6 +440,10 @@ p{margin:0}
 </main>
 
 <main id="show" hidden></main>
+<main id="sport" hidden></main>
+<template id="ad-sp"><div class="adx adx-sp" role="complementary" aria-label="Publicidad de ejemplo"><span class="lab">Publicidad · ejemplo</span>
+<svg width="64" height="54" viewBox="0 0 64 54" aria-hidden="true"><path d="M6 14h40v18a20 20 0 0 1-40 0z" fill="#fff"/><path d="M46 18h6a8 8 0 0 1 0 16h-7" stroke="#fff" stroke-width="5" fill="none"/><path d="M18 2q-4 5 0 9M28 2q-4 5 0 9" stroke="#fff" stroke-width="3" fill="none"/></svg>
+<h4>Café Cumbre</h4><p>El cafecito del noveno inning. Tostado en Mérida.</p><span class="cta">Conócelo</span></div></template>
 
 <footer class="foot">
   <div class="wrap">
@@ -567,7 +685,7 @@ const fdate=d=>{const q=String(d||'').split('-').map(Number);return q[2]&&q[1]?q
 let NEWS=[],nf='Todas',lastF=null;
 let PHOTOS={};
 const hsh=x=>{let h=0;for(const c of String(x))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
-const nArt=(n,uid)=>{if(n.img)return `<img src="${esc(n.img)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;const ph=PHOTOS[n.sport];if(ph&&ph.length){const f=ph[hsh(n.id)%ph.length];return `<img src="${esc(f.src||f)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`}const a=SART[n.sport]||['dots',['#0f3fae','#58b4f1']];return art(a[0],a[1],uid)};
+const nArt=(n,uid)=>{const ph=n.img?[n.img]:PHOTOS[n.sport];if(ph&&ph.length){const f=ph[hsh(n.id)%ph.length];return `<img src="${esc(f.src||f)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`}const a=SART[n.sport]||['dots',['#0f3fae','#58b4f1']];return art(a[0],a[1],uid)};
 function renderHeads(){
   document.getElementById('slots').innerHTML=NEWS.slice(0,8).map((n,i)=>`<li><a class="slot" data-id="${esc(n.id)}" role="button" tabindex="0"><div class="ph">${nArt(n,'h'+i)}</div><div><time>${esc(n.league)} · ${esc(fdate(n.date))}</time><b>${esc(n.title)}</b></div></a></li>`).join('');
 }
@@ -581,7 +699,7 @@ function renderNews(){
 }
 function openNews(id){
   const n=NEWS.find(x=>x.id===id);if(!n)return;lastF=document.activeElement;
-  document.getElementById('rbody').innerHTML=`<div class="lead-art">${nArt(n,'rd')}</div><div class="in"><span class="kicker">${esc(n.league)}<span>${esc(fdate(n.date))}</span></span><h2>${esc(n.title)}</h2><p class="sum">${esc(n.summary)}</p>${(n.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}<div class="cred">Redacción BET TV con información de <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.source)} ↗</a></div></div>`;
+  document.getElementById('rbody').innerHTML=`<div class="lead-art">${nArt(n,'rd')}</div><div class="in"><span class="kicker">${esc(n.league)}<span>${esc(fdate(n.date))}</span></span><h2>${esc(n.title)}</h2><p class="sum">${esc(n.summary)}</p>${(n.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}<div class="cred">Redacción BET TV con información de <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.source)} ↗</a>${n.img&&n.img_credit?`<br>Foto: ${esc(n.img_credit)}`:''}</div></div>`;
   const r=document.getElementById('reader');r.hidden=false;document.body.style.overflow='hidden';document.getElementById('rclose').focus();
 }
 function closeNews(){document.getElementById('reader').hidden=true;document.body.style.overflow='';if(lastF)lastF.focus()}
@@ -594,7 +712,7 @@ slotsBox.addEventListener('click',e=>{const a=e.target.closest('[data-id]');if(a
 slotsBox.addEventListener('keydown',e=>{const a=e.target.closest('[data-id]');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openNews(a.dataset.id)}});
 newsBox.addEventListener('click',e=>{const a=e.target.closest('[data-id]');if(a){e.preventDefault();openNews(a.dataset.id)}});
 newsBox.addEventListener('keydown',e=>{const a=e.target.closest('[data-id]');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openNews(a.dataset.id)}});
-document.getElementById('nchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;nf=b.dataset.k;renderNews()});
+document.getElementById('nchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.k==='Todas'){nf='Todas';renderNews();return}location.hash='deporte-'+SLUG[b.dataset.k]});
 const PHOTOS_SRC=window.PHOTOS_DATA?Promise.resolve(window.PHOTOS_DATA):fetch('photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
 const NEWS_SRC=window.NEWS_DATA?Promise.resolve(window.NEWS_DATA):fetch('news.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 Promise.all([NEWS_SRC,PHOTOS_SRC]).then(([d,ph])=>{
@@ -602,9 +720,51 @@ Promise.all([NEWS_SRC,PHOTOS_SRC]).then(([d,ph])=>{
   NEWS=(d.items||[]).filter(n=>n&&n.id&&n.title);
   const t=new Date(d.updated);
   document.getElementById('news-upd').textContent=isNaN(t)?'Lo que está pasando en el mundo deportivo':'Actualizado el '+t.toLocaleDateString('es-VE',{day:'numeric',month:'long'})+' a las '+t.toLocaleTimeString('es-VE',{hour:'numeric',minute:'2-digit'})+' · Cada nota con su fuente';
-  renderNews();renderHeads();
+  renderNews();renderHeads();newsReady=true;if(/^#deporte-/.test(location.hash))route();
 }).catch(()=>{document.getElementById('news-upd').textContent='No se pudieron cargar las noticias. Intenta de nuevo en unos minutos.'});
 document.getElementById('show-grid').innerHTML=programs.map((p,i)=>card(p,i,i===0)).join('');
+
+/* ---------- Deportes: marcadores y páginas por deporte (deportes.json) ---------- */
+const SLUG={'Fútbol':'futbol','Béisbol':'beisbol','NFL':'nfl','NBA':'nba','Tenis':'tenis','Pádel':'padel','F1':'f1','Boxeo':'boxeo','Red Bull':'red-bull'};
+const BYSLUG=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
+let DEP={sports:{}},depReady=false,newsReady=false;
+document.getElementById('sbar').innerHTML=SPORTS.map(k=>`<a href="#deporte-${SLUG[k]}">${esc(k)}</a>`).join('');
+const fdt=d=>{const q=String(d||'').split('-').map(Number);return q[2]?q[2]+' '+MES[q[1]-1]:''};
+function scoreLine(r){const wa=r.sa>r.sb,wb=r.sb>r.sa;return `<div class="ln${wa?' w':''}"><span>${esc(r.a)}</span><b>${esc(r.sa)}</b></div><div class="ln${wb?' w':''}"><span>${esc(r.b)}</span><b>${esc(r.sb)}</b></div>`}
+function renderScores(){
+  const all=[];Object.entries(DEP.sports||{}).forEach(([k,v])=>(v.results||[]).forEach(r=>all.push([k,r])));
+  all.sort((x,y)=>String(y[1].date).localeCompare(String(x[1].date)));
+  document.getElementById('sc-row').innerHTML=all.length?all.slice(0,14).map(([k,r])=>`<article class="sc"><a class="sc-top" href="#deporte-${SLUG[k]||''}"><span>${esc(r.league)}</span><span>${esc(fdt(r.date))} →</span></a>${scoreLine(r)}<span class="fin">FINAL</span>${r.note?`<span class="nt">${esc(r.note)}</span>`:''}</article>`).join(''):'<p class="empty2">Los marcadores se publican cada mañana y cada noche.</p>';
+  const t=new Date(DEP.updated);if(!isNaN(t))document.getElementById('sc-upd').textContent='Actualizado el '+t.toLocaleDateString('es-VE',{day:'numeric',month:'long'})+' a las '+t.toLocaleTimeString('es-VE',{hour:'numeric',minute:'2-digit'})+' · Se actualiza cada mañana y cada noche';
+}
+function gameCard(g){
+  const ab=(x)=>String(x).slice(0,3).toUpperCase();
+  const tm=(n,p,fav)=>`<div class="team${fav?' fav':''}"><span class="crest crest-txt" aria-hidden="true">${esc(ab(n))}</span><span>${esc(n)}</span><span class="pct">${p!=null?p+'%':''}</span></div>`;
+  const has=g.pa!=null&&g.pb!=null,favA=has&&g.pa>=g.pb&&(g.draw==null||g.pa>=g.draw),favB=has&&!favA&&(g.draw==null||g.pb>=g.draw);
+  let tot='';
+  if(g.total&&(g.total.line!=null||g.total.pick))tot=`<div class="tot"><span>Alta / Baja${g.total.line!=null?` <b>${esc(g.total.line)}</b>`:''}</span>${g.total.pick?`<span class="chip2">Tendencia: ${esc(g.total.pick)}</span>`:''}</div>`;
+  return `<article class="pick"><div class="pick-top"><span><b>${esc(g.league)}</b></span><span>${esc(g.time)}</span></div><div class="teams">${tm(g.a,g.pa,favA)}${tm(g.b,g.pb,favB)}${g.draw!=null?`<div class="team draw"><span class="crest"></span><span>Empate</span><span class="pct">${g.draw}%</span></div>`:''}</div>${has?`<div class="bar" aria-hidden="true"><i style="width:${g.pa}%"></i></div>`:'<div class="verdict"><span class="nodds">Cuota no disponible todavía</span></div>'}${tot}</article>`;
+}
+function renderSport(name){
+  const d=(DEP.sports||{})[name]||{},main=document.getElementById('sport');
+  const ph=PHOTOS[name];const hero=ph&&ph.length?`<img src="${esc(ph[0].src||ph[0])}" alt="">`:art((SART[name]||['dots',['#0f3fae','#58b4f1']])[0],(SART[name]||[0,['#0f3fae','#58b4f1']])[1],'sph');
+  const nw=NEWS.filter(n=>n.sport===name).slice(0,8);
+  const srcs=[...new Set((d.today||[]).map(g=>g.total&&g.total.src).filter(Boolean))];
+  main.innerHTML=`<div class="sp-hero">${hero}<div class="wrap"><a class="back" href="#inicio">← Inicio</a><h1>${esc(name)}</h1><p>Partidos del día, resultados, altas y bajas, y los datos que hay que saber.</p></div></div>
+  <div class="wrap sp-body"><div>
+    <section><h2>Partidos de hoy</h2>${(d.today||[]).length?`<div class="g-grid">${d.today.map(gameCard).join('')}</div><p class="pick-note">Porcentajes calculados con las cuotas del día${srcs.length?'; altas y bajas según '+esc(srcs.join(', ')):''}. Análisis deportivo, no garantiza resultados.</p>`:`<p class="empty2">Hoy no hay partidos de ${esc(name)} en nuestra cobertura.</p>`}</section>
+    <section><h2>Resultados</h2>${(d.results||[]).length?`<ul class="res">${d.results.map(r=>{const wa=r.sa>r.sb,wb=r.sb>r.sa;return `<li><span class="t1${wa?' w':''}">${esc(r.a)}</span><span class="sco">${esc(r.sa)} - ${esc(r.sb)}</span><span class="t2${wb?' w':''}">${esc(r.b)}</span><small>${esc(r.league)} · ${esc(fdt(r.date))}${r.note?' · '+esc(r.note):''}</small></li>`}).join('')}</ul>`:'<p class="empty2">Sin resultados recientes.</p>'}</section>
+    <section><h2>Noticias de ${esc(name)}</h2>${nw.length?`<ul class="sp-news">${nw.map((n,i)=>`<li><a data-id="${esc(n.id)}" role="button" tabindex="0"><div class="ph">${nArt(n,'sn'+i)}</div><div><span>${esc(n.league)} · ${esc(fdate(n.date))}</span><b>${esc(n.title)}</b></div></a></li>`).join('')}</ul>`:'<p class="empty2">Todavía no hay noticias de este deporte.</p>'}</section>
+  </div><aside>
+    <section><h2>Datos interesantes</h2>${(d.facts||[]).length?`<div class="facts2">${d.facts.map(f=>`<div class="fact"><p>${esc(f.t)}</p>${f.url?`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)} ↗</a>`:`<a>${esc(f.src||'')}</a>`}</div>`).join('')}</div>`:'<p class="empty2">Pronto, datos y estadísticas del día.</p>'}</section>
+    <section>${document.getElementById('ad-sp').innerHTML}<p class="adx-note">Marca ficticia de ejemplo.</p></section>
+  </aside></div>`;
+}
+document.getElementById('sport').addEventListener('click',e=>{const a=e.target.closest('[data-id]');if(a){e.preventDefault();openNews(a.dataset.id)}});
+document.getElementById('sport').addEventListener('keydown',e=>{const a=e.target.closest('[data-id]');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openNews(a.dataset.id)}});
+const DEP_SRC=window.DEP_DATA?Promise.resolve(window.DEP_DATA):fetch('deportes.json',{cache:'no-store'}).then(r=>r.ok?r.json():{sports:{}}).catch(()=>({sports:{}}));
+DEP_SRC.then(d=>{DEP=d&&d.sports?d:{sports:{}};depReady=true;renderScores();if(/^#deporte-/.test(location.hash))route();});
+
 document.getElementById('pchips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;pf=c.dataset.f;renderPicks()});
 const PICKS_SRC=window.PICKS_DATA?Promise.resolve(window.PICKS_DATA):fetch('picks.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 PICKS_SRC.then(d=>{
@@ -692,11 +852,16 @@ function renderShow(p){
 /* ---------- Rutas ---------- */
 function route(){
   const h=location.hash.slice(1)||'inicio';
-  const m=h.match(/^programa-(.+)$/),p=m&&byId(m[1]),wasShow=!document.getElementById('show').hidden;
-  document.getElementById('home').hidden=!!p;
+  const m=h.match(/^programa-(.+)$/),p=m&&byId(m[1]),wasShow=!document.getElementById('show').hidden||!document.getElementById('sport').hidden;
+  const ms=h.match(/^deporte-(.+)$/),sp=ms&&BYSLUG[ms[1]];
+  document.getElementById('home').hidden=!!(p||sp);
   document.getElementById('show').hidden=!p;
+  document.getElementById('sport').hidden=!sp;
   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',p?a.hash==='#programas':a.hash==='#'+h));
-  if(p){
+  document.querySelectorAll('.sbar a').forEach(a=>a.classList.toggle('on',a.hash==='#'+h));
+  if(sp){
+    renderSport(sp);document.title=`${sp} | BET TV`;window.scrollTo({top:0,behavior:'instant'});
+  }else if(p){
     renderShow(p);document.title=`${p.name} | BET TV`;window.scrollTo({top:0,behavior:'instant'});
   }else{
     document.title='BET TV';

@@ -1,0 +1,325 @@
+{
+ "updated": "2026-12-11T13:00:00-04:00",
+ "date": "2026-12-11",
+ "sports": {
+  "Béisbol": {
+   "today": [
+    {
+     "league": "LVBP",
+     "time": "7:00 PM",
+     "a": "Caracas",
+     "b": "Margarita",
+     "pa": 51,
+     "pb": 49,
+     "total": {
+      "pick": "Altas",
+      "line": null,
+      "src": "Notiactual"
+     }
+    },
+    {
+     "league": "LVBP",
+     "time": "7:00 PM",
+     "a": "Magallanes",
+     "b": "Lara",
+     "pa": 44,
+     "pb": 56,
+     "total": {
+      "pick": "Bajas",
+      "line": null,
+      "src": "Notiactual"
+     }
+    },
+    {
+     "league": "LVBP",
+     "time": "7:00 PM",
+     "a": "La Guaira",
+     "b": "Anzoátegui",
+     "pa": 50,
+     "pb": 50,
+     "total": null
+    },
+    {
+     "league": "LVBP",
+     "time": "7:00 PM",
+     "a": "Zulia",
+     "b": "Aragua",
+     "pa": 41,
+     "pb": 59,
+     "total": {
+      "pick": "Altas",
+      "line": null,
+      "src": "Notiactual"
+     }
+    },
+    {
+     "league": "LIDOM",
+     "time": "7:30 PM",
+     "a": "Águilas",
+     "b": "Licey",
+     "pa": 49,
+     "pb": 51,
+     "total": null
+    }
+   ],
+   "results": [
+    {
+     "league": "LVBP",
+     "date": "2026-12-10",
+     "a": "Caracas",
+     "sa": 8,
+     "b": "Margarita",
+     "sb": 4
+    },
+    {
+     "league": "LVBP",
+     "date": "2026-12-10",
+     "a": "La Guaira",
+     "sa": 16,
+     "b": "Anzoátegui",
+     "sb": 2
+    },
+    {
+     "league": "LVBP",
+     "date": "2026-12-10",
+     "a": "Aragua",
+     "sa": 3,
+     "b": "Lara",
+     "sb": 8
+    },
+    {
+     "league": "LIDOM",
+     "date": "2026-12-09",
+     "a": "Licey",
+     "sa": 7,
+     "b": "Gigantes",
+     "sb": 8
+    },
+    {
+     "league": "LIDOM",
+     "date": "2026-12-09",
+     "a": "Estrellas",
+     "sa": 11,
+     "b": "Escogido",
+     "sb": 8
+    },
+    {
+     "league": "LIDOM",
+     "date": "2026-12-09",
+     "a": "Águilas",
+     "sa": 13,
+     "b": "Toros",
+     "sb": 9
+    }
+   ],
+   "facts": [
+    {
+     "t": "Los Leones (27-17) quedaron solos en el primer lugar de la LVBP, un juego por delante de Aragua.",
+     "src": "El Nacional",
+     "url": "https://www.elnacional.com/2026/12/jonron-con-bases-llenas-de-moises-ballesteros-volteo-el-juego-y-leones-volvio-a-quedarse-solo-en-la-cima/"
+    },
+    {
+     "t": "Carlos Jesús Pérez, de los Bravos, es el líder jonronero en solitario de la LVBP.",
+     "src": "El Emergente",
+     "url": "https://elemergente.com/2026/12/asi-va-la-lvbp-resultados-del-jueves-posiciones-transmisiones-de-tv-y-pitchers-para-este-viernes-11-de-diciembre-2026.html"
+    },
+    {
+     "t": "Lara se convirtió en el primer equipo del torneo en llegar a 200 boletos recibidos.",
+     "src": "El Emergente",
+     "url": "https://elemergente.com/2026/12/asi-va-la-lvbp-resultados-del-jueves-posiciones-transmisiones-de-tv-y-pitchers-para-este-viernes-11-de-diciembre-2026.html"
+    },
+    {
+     "t": "En LIDOM, a cada equipo le quedan unos diez juegos y las Estrellas mandan en la tabla.",
+     "src": "Acento",
+     "url": "https://acento.com.do/deportes/resultados-de-lidom-estrellas-amplian-su-ventaja-gigantes-y-aguilas-ganan-en-la-lucha-por-la-clasificacion-9805966.html"
+    }
+   ]
+  },
+  "NBA": {
+   "today": [
+    {
+     "league": "NBA Cup · Final",
+     "time": "9:00 PM",
+     "a": "Spurs",
+     "b": "Celtics",
+     "pa": 54,
+     "pb": 46,
+     "total": {
+      "pick": null,
+      "line": 214.5,
+      "src": "CBS Sports"
+     }
+    }
+   ],
+   "results": [
+    {
+     "league": "NBA",
+     "date": "2026-12-10",
+     "a": "Jazz",
+     "sa": 120,
+     "b": "Lakers",
+     "sb": 119,
+     "note": "Triple de Keyonte George a 0.2 segundos del final"
+    },
+    {
+     "league": "NBA",
+     "date": "2026-12-10",
+     "a": "Nuggets",
+     "sa": 117,
+     "b": "Warriors",
+     "sb": 142
+    },
+    {
+     "league": "NBA",
+     "date": "2026-12-10",
+     "a": "Thunder",
+     "sa": 123,
+     "b": "Suns",
+     "sb": 104
+    },
+    {
+     "league": "NBA",
+     "date": "2026-12-10",
+     "a": "Pistons",
+     "sa": 110,
+     "b": "76ers",
+     "sb": 93
+    }
+   ],
+   "facts": [
+    {
+     "t": "Warriors 142, Nuggets 117: el partido con más puntos de la temporada.",
+     "src": "ESPN",
+     "url": "https://www.espn.com/nba/recap/_/gameId/401937114"
+    },
+    {
+     "t": "Los juegos de los Spurs han superado la línea de 214 puntos en 19 de sus 25 partidos.",
+     "src": "TheSpread",
+     "url": "https://www.thespread.com/nba-articles/spurs-vs-celtics-prediction-picks-odds-december-11-2026/"
+    },
+    {
+     "t": "La final de la NBA Cup se juega en cancha neutral, en Indianápolis.",
+     "src": "TheSpread",
+     "url": "https://www.thespread.com/nba-articles/spurs-vs-celtics-prediction-picks-odds-december-11-2026/"
+    }
+   ]
+  },
+  "NFL": {
+   "today": [],
+   "results": [
+    {
+     "league": "NFL · Thursday Night Football",
+     "date": "2026-12-10",
+     "a": "Vikings",
+     "sa": 10,
+     "b": "Patriots",
+     "sb": 9
+    }
+   ],
+   "facts": [
+    {
+     "t": "Fue la primera victoria de los Vikings como visitantes en jueves por la noche desde 1978.",
+     "src": "CBS Sports",
+     "url": "https://www.cbssports.com/nfl/news/patriots-vs-vikings-live-updates-score-highlights-tnf/live/"
+    },
+    {
+     "t": "La defensa de Minnesota dejó a los Patriots en 193 yardas, con tres capturas y dos robos.",
+     "src": "NBC Sports",
+     "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/thursday-night-football-vikings-hold-on-for-10-9-win-over-patriots"
+    }
+   ]
+  },
+  "Fútbol": {
+   "today": [
+    {
+     "league": "LaLiga",
+     "time": "4:00 PM",
+     "a": "Elche",
+     "b": "Sevilla",
+     "pa": 24,
+     "pb": 49,
+     "draw": 27,
+     "total": null
+    }
+   ],
+   "results": [
+    {
+     "league": "Europa League",
+     "date": "2026-12-10",
+     "a": "Milan",
+     "sa": 3,
+     "b": "Sunderland",
+     "sb": 0
+    },
+    {
+     "league": "Europa League",
+     "date": "2026-12-10",
+     "a": "Leverkusen",
+     "sa": 4,
+     "b": "Beşiktaş",
+     "sb": 0
+    },
+    {
+     "league": "Europa League",
+     "date": "2026-12-10",
+     "a": "Benfica",
+     "sa": 6,
+     "b": "OFI Creta",
+     "sb": 1
+    },
+    {
+     "league": "Europa League",
+     "date": "2026-12-10",
+     "a": "Hapoel Beer Sheva",
+     "sa": 1,
+     "b": "Juventus",
+     "sb": 5
+    },
+    {
+     "league": "Europa League",
+     "date": "2026-12-10",
+     "a": "Marsella",
+     "sa": 1,
+     "b": "Celta",
+     "sb": 1
+    },
+    {
+     "league": "Europa League",
+     "date": "2026-12-10",
+     "a": "Real Sociedad",
+     "sa": 3,
+     "b": "Torreense",
+     "sb": 2
+    },
+    {
+     "league": "Europa League",
+     "date": "2026-12-10",
+     "a": "Bournemouth",
+     "sa": 2,
+     "b": "Plzen",
+     "sb": 3
+    },
+    {
+     "league": "Europa League",
+     "date": "2026-12-10",
+     "a": "Lyon",
+     "sa": 2,
+     "b": "Union SG",
+     "sb": 2
+    }
+   ],
+   "facts": [
+    {
+     "t": "Con la goleada en Israel, la Juventus quedó líder de la Europa League con 16 puntos.",
+     "src": "Blueprint",
+     "url": "https://blueprint.ng/europa-league-juventus-go-top-as-ac-milan-benfica-leverkusen-record-crucial-win-full-results/"
+    },
+    {
+     "t": "La final de la Liga FUTVE se define el sábado: a Carabobo le basta empatar ante el Táchira.",
+     "src": "Redacción Bet TV",
+     "url": ""
+    }
+   ]
+  }
+ }
+}
