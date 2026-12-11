@@ -835,7 +835,7 @@ document.getElementById('pchips').addEventListener('click',e=>{const c=e.target.
 /* ---------- En vivo (DEMOSTRACIÓN: marcadores simulados con los partidos de hoy) ---------- */
 let LV=[],lf='all',liveT=null;
 const LGI={'LVBP':['Venezuela','linear-gradient(#f4c400 33%,#0033a0 33% 66%,#cf142b 66%)'],'LIDOM':['Rep. Dominicana','linear-gradient(90deg,#002d62 50%,#ce1126 50%)'],'LaLiga':['España','linear-gradient(#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%)'],'Premier League':['Inglaterra','linear-gradient(90deg,#fff 40%,#ce1124 40% 60%,#fff 60%)'],'Serie A':['Italia','linear-gradient(90deg,#009246 33%,#fff 33% 66%,#ce2b37 66%)'],'Bundesliga':['Alemania','linear-gradient(#000 33%,#dd0000 33% 66%,#ffce00 66%)'],'Ligue 1':['Francia','linear-gradient(90deg,#0055a4 33%,#fff 33% 66%,#ef4135 66%)']};
-const lgInfo=l=>{for(const k in LGI)if(String(l).indexOf(k)===0)return LGI[k];if(/NBA|NFL|MLB|MLS/.test(l))return['EE. UU.','linear-gradient(#b22234 50%,#fff 50%)'];return['Internacional','linear-gradient(#58b4f1,#0f3fae)']};
+const lgInfo=l=>{if(/Champions|Europa/.test(l))return['Europa','linear-gradient(#003399,#003399)'];if(/MLS/.test(l))return['EE. UU.','linear-gradient(#b22234 50%,#fff 50%)'];if(/FUTVE/.test(l))return LGI.LVBP;for(const k in LGI)if(String(l).indexOf(k)===0)return LGI[k];if(/NBA|NFL|MLB|MLS/.test(l))return['EE. UU.','linear-gradient(#b22234 50%,#fff 50%)'];return['Internacional','linear-gradient(#58b4f1,#0f3fae)']};
 function buildLive(){
   const pat=['on','on','fin','on','sched','on','on','fin','sched','on'];
   LV=PICKS.map((g,i)=>{
@@ -849,6 +849,7 @@ function buildLive(){
   });
 }
 function stTxt(m){
+  if(m.label!=null)return esc(m.label);
   if(m.st==='fin')return 'Final';
   if(m.st==='sched')return esc(m.time);
   if(m.sp==='beisbol')return `${m.inn}.º ${m.top?'▲':'▼'}`;
@@ -859,7 +860,7 @@ function renderLive(){
   const box=document.getElementById('lboard');if(!box)return;
   const n={all:LV.length,on:LV.filter(m=>m.st==='on').length,fin:LV.filter(m=>m.st==='fin').length,sched:LV.filter(m=>m.st==='sched').length};
   document.getElementById('live-n').textContent=n.on||'';
-  document.getElementById('lfil').innerHTML=[['all','Todos'],['on','En vivo'],['fin','Finalizados'],['sched','Programados']].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k===lf}">${t} (${n[k]})</button>`).join('')+'<span class="sim">Demo · simulación</span>';
+  document.getElementById('lfil').innerHTML=[['all','Todos'],['on','En vivo'],['fin','Finalizados'],['sched','Programados']].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k===lf}">${t} (${n[k]})</button>`).join('')+(REAL?'':'<span class="sim">Demo · simulación</span>');
   const l=LV.filter(m=>lf==='all'||m.st===lf);
   if(!l.length){box.innerHTML='<p class="empty2">No hay partidos en esta lista ahora mismo.</p>';return}
   const groups={};l.forEach(m=>{(groups[m.league]=groups[m.league]||[]).push(m)});
@@ -884,6 +885,16 @@ function tickLive(){
   });
   renderLive();
 }
+let REAL=false;
+function loadReal(){
+  fetch('/api/en-vivo',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+    if(!d||d.error||!Array.isArray(d.items))return;
+    REAL=true;if(liveT){clearInterval(liveT);liveT=null}
+    LV=d.items.map(x=>({sp:x.sp,league:x.league,country:x.country,st:x.st,label:x.label,a:x.a,b:x.b,sa:x.sa==null?0:x.sa,sb:x.sb==null?0:x.sb,flash:''}));
+    const sim=document.querySelector('#v-live .pick-note');if(sim)sim.textContent='Marcadores de API-Sports. Se actualizan solos cada pocos minutos.';
+    document.body.classList.add('live-real');renderLive();
+  }).catch(()=>{});
+}
 document.getElementById('lfil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lf=b.dataset.f;renderLive()});
 document.querySelector('.ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',x===b));const live=b.dataset.v==='live';document.getElementById('v-live').hidden=!live;document.getElementById('v-picks').hidden=live});
 
@@ -893,7 +904,7 @@ PICKS_SRC.then(d=>{
   const q=String(d.date||'').split('-').map(Number);
   if(q[2]){const dt=new Date(q[0],q[1]-1,q[2]);const t=dt.toLocaleDateString('es-VE',{weekday:'long',day:'numeric',month:'long'});document.getElementById('picks-date').textContent=t.charAt(0).toUpperCase()+t.slice(1)+' · Hora de Venezuela';}
   document.getElementById('pick-note').textContent='Porcentaje de probabilidad calculado a partir de las cuotas del día'+(d.sources&&d.sources.length?' ('+d.sources.join(', ')+')':'')+'. Análisis deportivo, no garantiza resultados.';
-  renderPicks();buildLive();renderLive();if(!liveT&&!reduce)liveT=setInterval(tickLive,5000);
+  renderPicks();buildLive();renderLive();if(!liveT&&!reduce)liveT=setInterval(tickLive,5000);loadReal();setInterval(loadReal,60000);
 }).catch(()=>{PICKS=[];renderPicks();buildLive();renderLive()});
 
 let homeStage=null;

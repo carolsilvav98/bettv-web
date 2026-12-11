@@ -1,8 +1,16 @@
 {
   "name": "bettv",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // Segundos que se guarda cada consulta a API-Sports. 900 = 15 min (plan gratis).
+    // Con el plan pagado se baja a 30 o 60.
+    "LIVE_TTL": "900"
   }
 }
