@@ -219,6 +219,28 @@ p{margin:0}
 .lfil button{font-size:13px;font-weight:700;padding:6px 14px;border-radius:6px;background:var(--panel);border:1px solid var(--line);color:var(--muted);text-transform:uppercase;letter-spacing:.03em;min-height:34px}
 .lfil button[aria-pressed=true]{background:var(--live);border-color:var(--live);color:#fff}
 .lboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:12px}
+.hstrip{position:relative}
+.lboard{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;scrollbar-width:thin;scrollbar-color:var(--cobalt) transparent}
+.lc{flex:0 0 212px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px 10px;display:grid;gap:6px}
+.lc .lc-h{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden}
+.lc .lc-h .fl{width:16px;height:11px;border-radius:2px;flex:none}
+.lc .lc-h .lg-n{overflow:hidden;text-overflow:ellipsis}
+.lc .lc-h .st{margin-left:auto;flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:620px){.lfil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.lfil button{flex:none;font-size:12px;padding:6px 10px}.lfil .sim{flex:none}.lc{flex-basis:188px}}
+.lc.on{border-color:color-mix(in srgb,var(--live) 55%,var(--line))}
+.lc.on .st{color:var(--live)}
+.lc.on .st i{display:inline-block;animation:blink 1s steps(2) infinite;font-style:normal}
+.lc .r{display:flex;justify-content:space-between;gap:8px;font-size:14px;line-height:1.25}
+.lc .r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc .r b{font:800 16px/1.2 var(--display);font-variant-numeric:tabular-nums;flex:none}
+.lc.on .r b{color:var(--live)}
+.lc .r.w span{font-weight:700}
+.lc.fl2{animation:goal 1.6s ease-out}
+.hs-btn{position:absolute;top:50%;transform:translateY(-60%);z-index:2;width:34px;height:34px;border-radius:50%;background:var(--ink,#0b1a33);color:#fff;border:1px solid var(--line);font-size:22px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hs-btn.prev{left:-10px}.hs-btn.next{right:-10px}
+.hs-btn[hidden]{display:none}
+@media(hover:none){.hs-btn{display:none}}
+#v-live .pick-note{margin-top:6px}
 .lg{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .lg-h{display:flex;align-items:center;gap:8px;padding:9px 14px;background:rgba(120,180,255,.09);border-bottom:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .lg-h b{color:var(--white)}
@@ -421,30 +443,6 @@ p{margin:0}
 </header>
 
 <main id="home">
-  <section class="picks wrap" id="pronosticos" aria-labelledby="t-picks">
-    <div class="sec-h">
-      <h2 id="t-picks">Partidos de hoy <small id="picks-date">Hora de Venezuela</small></h2>
-      <div class="ptabs" role="tablist" aria-label="Vista">
-        <button type="button" role="tab" data-v="live" aria-selected="true"><i class="ldot"></i>En vivo <b id="live-n"></b></button>
-        <button type="button" role="tab" data-v="picks" aria-selected="false">Pronósticos</button>
-      </div>
-    </div>
-    <div id="v-live">
-      <div class="lfil" id="lfil" role="group" aria-label="Filtrar partidos"></div>
-      <div class="lboard" id="lboard" aria-live="polite"></div>
-      <p class="pick-note">Demostración: los marcadores en vivo de esta sección son simulados para mostrar cómo se verá. Con la API de resultados se actualizarán con los partidos reales.</p>
-    </div>
-    <div id="v-picks" hidden>
-      <div class="chips" id="pchips" role="group" aria-label="Filtrar por deporte" style="margin-top:12px"></div>
-      <div class="pick-row" id="pick-row" tabindex="0" aria-label="Pronósticos de los partidos del día"></div>
-      <p class="pick-note" id="pick-note"></p>
-    </div>
-  </section>
-
-  <div class="wrap ad-band"><div class="adx adx-lb adx-lot" role="complementary" aria-label="Publicidad: Lotería de La Guaira"><span class="lab">Publicidad</span>
-<svg class="bg" viewBox="0 0 970 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q240 40 480 66 T970 52 V90 H0z" fill="#1aa3e0" opacity=".35"/><path d="M0 80 Q260 58 520 78 T970 70 V90 H0z" fill="#0b3f9e" opacity=".55"/></svg>
-<div class="txt"><img class="alogo" src="ads/loteria.webp" alt="Lotería de La Guaira"><div><h4>Más cerca de tu suerte</h4><p>Sorteos todos los días · Juega con responsabilidad, solo mayores de 18</p></div></div><span class="cta">Juega ya</span></div></div>
-
   <section class="live wrap" id="en-vivo" aria-label="Señal en vivo">
     <div class="live-grid">
       <div>
@@ -468,6 +466,30 @@ p{margin:0}
       </aside>
     </div>
   </section>
+
+  <section class="picks wrap" id="pronosticos" aria-labelledby="t-picks">
+    <div class="sec-h">
+      <h2 id="t-picks">Partidos de hoy <small id="picks-date">Hora de Venezuela</small></h2>
+      <div class="ptabs" role="tablist" aria-label="Vista">
+        <button type="button" role="tab" data-v="live" aria-selected="true"><i class="ldot"></i>En vivo <b id="live-n"></b></button>
+        <button type="button" role="tab" data-v="picks" aria-selected="false">Pronósticos</button>
+      </div>
+    </div>
+    <div id="v-live">
+      <div class="lfil" id="lfil" role="group" aria-label="Filtrar partidos"></div>
+      <div class="hstrip"><button type="button" class="hs-btn prev" data-dir="-1" aria-label="Ver partidos anteriores">‹</button><div class="lboard" id="lboard" aria-live="polite" tabindex="0" aria-label="Partidos de hoy, desliza para ver más"></div><button type="button" class="hs-btn next" data-dir="1" aria-label="Ver más partidos">›</button></div>
+      <p class="pick-note">Demostración: los marcadores en vivo de esta sección son simulados para mostrar cómo se verá. Con la API de resultados se actualizarán con los partidos reales.</p>
+    </div>
+    <div id="v-picks" hidden>
+      <div class="chips" id="pchips" role="group" aria-label="Filtrar por deporte" style="margin-top:12px"></div>
+      <div class="pick-row" id="pick-row" tabindex="0" aria-label="Pronósticos de los partidos del día"></div>
+      <p class="pick-note" id="pick-note"></p>
+    </div>
+  </section>
+
+  <div class="wrap ad-band"><div class="adx adx-lb adx-lot" role="complementary" aria-label="Publicidad: Lotería de La Guaira"><span class="lab">Publicidad</span>
+<svg class="bg" viewBox="0 0 970 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q240 40 480 66 T970 52 V90 H0z" fill="#1aa3e0" opacity=".35"/><path d="M0 80 Q260 58 520 78 T970 70 V90 H0z" fill="#0b3f9e" opacity=".55"/></svg>
+<div class="txt"><img class="alogo" src="ads/loteria.webp" alt="Lotería de La Guaira"><div><h4>Más cerca de tu suerte</h4><p>Sorteos todos los días · Juega con responsabilidad, solo mayores de 18</p></div></div><span class="cta">Juega ya</span></div></div>
 
   <section class="scores wrap" id="marcadores" aria-labelledby="t-sc">
     <div class="sec-h"><h2 id="t-sc">Marcadores <small id="sc-upd">Resultados más recientes</small></h2></div>
@@ -863,10 +885,19 @@ function renderLive(){
   document.getElementById('lfil').innerHTML=[['all','Todos'],['on','En vivo'],['fin','Finalizados'],['sched','Programados']].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k===lf}">${t} (${n[k]})</button>`).join('')+(REAL?'':'<span class="sim">Demo · simulación</span>');
   const l=LV.filter(m=>lf==='all'||m.st===lf);
   if(!l.length){box.innerHTML='<p class="empty2">No hay partidos en esta lista ahora mismo.</p>';return}
-  const groups={};l.forEach(m=>{(groups[m.league]=groups[m.league]||[]).push(m)});
-  box.innerHTML=Object.entries(groups).map(([lg,ms])=>{const [c,fl]=lgInfo(lg);return `<div class="lg"><div class="lg-h"><span class="fl" style="background:${fl}"></span>${esc(c)}: <b>${esc(lg)}</b></div>${ms.map(m=>{const wa=m.st==='fin'&&m.sa>m.sb,wb=m.st==='fin'&&m.sb>m.sa;return `<div class="lm ${m.st}${m.flash?' fl2':''}"><span class="st">${m.st==='on'&&m.sp!=='beisbol'&&m.sp!=='nba'&&m.sp!=='nfl'?stTxt(m):stTxt(m)}</span><div class="tm"><span class="${wa?'w':''}">${esc(m.a)}</span><span class="${wb?'w':''}">${esc(m.b)}</span></div><div class="sc2">${m.st==='sched'?'<span>-</span><span>-</span>':`<span>${m.sa}</span><span>${m.sb}</span>`}</div></div>`}).join('')}</div>`}).join('');
+  const ord={on:0,sched:1,fin:2};
+  box.innerHTML=[...l].sort((x,y)=>ord[x.st]-ord[y.st]).map(m=>{const [c,fl]=lgInfo(m.league);const wa=m.st==='fin'&&m.sa>m.sb,wb=m.st==='fin'&&m.sb>m.sa;const sc=v=>m.st==='sched'?'-':esc(v);return `<div class="lc ${m.st}${m.flash?' fl2':''}" title="${esc(c)}: ${esc(m.league)}"><div class="lc-h"><span class="fl" style="background:${fl}"></span><span class="lg-n">${esc(m.league)}</span><span class="st">${stTxt(m)}</span></div><div class="r${wa?' w':''}"><span>${esc(m.a)}</span><b>${sc(m.sa)}</b></div><div class="r${wb?' w':''}"><span>${esc(m.b)}</span><b>${sc(m.sb)}</b></div></div>`}).join('');
+  hsArrows();
   LV.forEach(m=>m.flash='');
 }
+function hsArrows(){
+  const b=document.getElementById('lboard');if(!b)return;const h=b.parentElement;
+  const max=b.scrollWidth-b.clientWidth-2;
+  h.querySelector('.prev').hidden=b.scrollLeft<=2;h.querySelector('.next').hidden=b.scrollLeft>=max;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('.hs-btn');if(!t)return;const b=t.parentElement.querySelector('.lboard');b.scrollBy({left:+t.dataset.dir*Math.max(220,b.clientWidth*.8),behavior:reduce?'auto':'smooth'})});
+document.getElementById('lboard').addEventListener('scroll',()=>hsArrows(),{passive:true});
+addEventListener('resize',()=>hsArrows());
 function tickLive(){
   LV.forEach(m=>{
     if(m.st!=='on')return;
