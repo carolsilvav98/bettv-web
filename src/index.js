@@ -89,7 +89,11 @@ async function enVivo(request, env, ctx) {
   if (hit) return hit;
   let body;
   try { body = await buildLive(env); } catch (e) { body = { error: String(e.message || e) }; }
-  const resp = new Response(JSON.stringify(body), { headers: { ...headers, 'cache-control': `public, max-age=${ttl}` } });
+  // Si la API falló (por ejemplo 429), se guarda solo 2 minutos para reintentar pronto
+  // sin gastar todas las consultas del día.
+  const failed = body.error || (body.errors && body.errors.length && !body.items.length);
+  const t = failed ? Math.min(ttl, 120) : ttl;
+  const resp = new Response(JSON.stringify(body), { headers: { ...headers, 'cache-control': `public, max-age=${t}` } });
   if (!body.error) ctx.waitUntil(cache.put(key, resp.clone()));
   return resp;
 }
