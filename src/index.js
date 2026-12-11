@@ -78,13 +78,28 @@ const quarterLabel = g => { const s = g.status.short || ''; const t = g.status.t
 
 async function buildLive(env) {
   const d = todayCaracas(), q = `?date=${d}&timezone=${encodeURIComponent(TZ)}`;
+  // Una consulta a la vez, con pausa, porque el plan gratis limita las consultas por minuto
+  // y API-Sports rechaza ráfagas. Si responde "Too many requests", se reintenta una vez.
   const jobs = [
-    api('v3.football.api-sports.io', `/fixtures${q}`, env).then(football),
-    api('v1.baseball.api-sports.io', `/games${q}`, env).then(l => v1(l, 'beisbol', g => BASEBALL.test(g.league.name) || /Venezuela|Dominican/i.test(g.country && g.country.name || ''), inningLabel)),
-    api('v1.basketball.api-sports.io', `/games${q}`, env).then(l => v1(l, 'nba', g => g.league.name === 'NBA', quarterLabel)),
-    api('v1.american-football.api-sports.io', `/games${q}`, env).then(l => v1(l, 'nfl', g => g.league.name === 'NFL', quarterLabel)),
+    () => api('v3.football.api-sports.io', `/fixtures${q}`, env).then(football),
+    () => api('v1.baseball.api-sports.io', `/games${q}`, env).then(l => v1(l, 'beisbol', g => BASEBALL.test(g.league.name) || /Venezuela|Dominican/i.test(g.country && g.country.name || ''), inningLabel)),
+    () => api('v1.basketball.api-sports.io', `/games${q}`, env).then(l => v1(l, 'nba', g => g.league.name === 'NBA', quarterLabel)),
+    () => api('v1.american-football.api-sports.io', `/games${q}`, env).then(l => v1(l, 'nfl', g => g.league.name === 'NFL', quarterLabel)),
   ];
-  const res = await Promise.allSettled(jobs);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const res = [];
+  for (const job of jobs) {
+    let r;
+    try { r = { status: 'fulfilled', value: await job() }; }
+    catch (e) {
+      if (/429|Too many/i.test(String(e.message))) {
+        await wait(6000);
+        try { r = { status: 'fulfilled', value: await job() }; } catch (e2) { r = { status: 'rejected', reason: e2 }; }
+      } else r = { status: 'rejected', reason: e };
+    }
+    res.push(r);
+    await wait(1500);
+  }
   const items = res.flatMap(r => r.status === 'fulfilled' ? r.value : []);
   const errors = res.filter(r => r.status === 'rejected').map(r => String(r.reason && r.reason.message || r.reason));
   return { updated: new Date().toISOString(), date: d, items, errors };
@@ -94,7 +109,7 @@ async function enVivo(request, env, ctx) {
   const headers = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' };
   if (!env.APISPORTS_KEY) return new Response(JSON.stringify({ error: 'sin-clave' }), { status: 503, headers });
   const ttl = Math.max(30, parseInt(env.LIVE_TTL || '900', 10));
-  const cache = caches.default, key = new Request(new URL('/api/en-vivo?v=3', request.url).toString());
+  const cache = caches.default, key = new Request(new URL('/api/en-vivo?v=4', request.url).toString());
   const hit = await cache.match(key);
   if (hit) return hit;
   let body;
