@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "picks.json — Pronósticos del día",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "updated",
+    "date",
+    "items"
+  ],
+  "properties": {
+    "updated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "maxLength": 60
+      }
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sport",
+          "league",
+          "a",
+          "b"
+        ],
+        "properties": {
+          "sport": {
+            "enum": [
+              "beisbol",
+              "futbol",
+              "nba",
+              "nfl",
+              "tenis",
+              "boxeo"
+            ]
+          },
+          "league": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "time": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "a": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "n"
+            ],
+            "properties": {
+              "n": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "s": {
+                "type": "string",
+                "maxLength": 4
+              },
+              "id": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "p": {
+                "type": [
+                  "integer",
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          },
+          "b": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "n"
+            ],
+            "properties": {
+              "n": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "s": {
+                "type": "string",
+                "maxLength": 4
+              },
+              "id": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "p": {
+                "type": [
+                  "integer",
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          },
+          "draw": {
+            "type": [
+              "integer",
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      }
+    }
+  }
+}

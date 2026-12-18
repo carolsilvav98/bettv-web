@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "news.json — Noticias del día",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "updated",
+    "items"
+  ],
+  "properties": {
+    "updated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}"
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "sport",
+          "league",
+          "title",
+          "source",
+          "url",
+          "date"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9\\-]{3,120}$"
+          },
+          "sport": {
+            "enum": [
+              "Fútbol",
+              "Béisbol",
+              "NFL",
+              "NBA",
+              "Tenis",
+              "Pádel",
+              "F1",
+              "Boxeo",
+              "Red Bull"
+            ]
+          },
+          "league": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 220
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "body": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^https://[^\\s\"'<>]+$"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "img": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "pattern": "^[a-zA-Z0-9_\\-][a-zA-Z0-9_\\-./]*$"
+              },
+              {
+                "type": "string",
+                "maxLength": 500,
+                "pattern": "^https://[^\\s\"'<>]+$"
+              }
+            ]
+          },
+          "img_credit": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      }
+    }
+  }
+}

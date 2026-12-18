@@ -1,0 +1,20 @@
+name: Validar datos
+# Revisa en cada pull request (y en cada cambio a main) que los JSON de contenido
+# cumplan los esquemas de /schemas y no traigan HTML ni código.
+on:
+  pull_request:
+    paths: ['*.json', 'schemas/**', 'scripts/validar-datos.mjs']
+  push:
+    branches: [main]
+    paths: ['*.json', 'schemas/**', 'scripts/validar-datos.mjs']
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/validar-datos.mjs

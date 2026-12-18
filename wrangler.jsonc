@@ -11,6 +11,8 @@
   "vars": {
     // Segundos que se guarda cada consulta a API-Sports. 900 = 15 min (plan gratis).
     // Con el plan pagado se baja a 30 o 60.
-    "LIVE_TTL": "900"
+    "LIVE_TTL": "900",
+    // Dominios que pueden consultar /api/en-vivo desde otra web (separados por coma).
+    "ALLOWED_ORIGINS": "https://bettvstreaming.com,https://www.bettvstreaming.com"
   }
 }

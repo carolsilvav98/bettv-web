@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BET TV</title>
-<meta name="claude:search" content="Página web de un canal deportivo con la señal en vivo, la guía del día, pronósticos de los partidos, noticias deportivas reales que se actualizan dos veces al día y una página por cada programa. Diseño oscuro en azules de estadio de noche con letra condensada. Similar a la portada de un canal de TV deportivo.">
 <meta name="description" content="BET TV: señal en vivo, pronósticos, noticias deportivas y programas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -478,7 +477,7 @@ p{margin:0}
     <div id="v-live">
       <div class="lfil" id="lfil" role="group" aria-label="Filtrar partidos"></div>
       <div class="hstrip"><button type="button" class="hs-btn prev" data-dir="-1" aria-label="Ver partidos anteriores">‹</button><div class="lboard" id="lboard" aria-live="polite" tabindex="0" aria-label="Partidos de hoy, desliza para ver más"></div><button type="button" class="hs-btn next" data-dir="1" aria-label="Ver más partidos">›</button></div>
-      <p class="pick-note">Demostración: los marcadores en vivo de esta sección son simulados para mostrar cómo se verá. Con la API de resultados se actualizarán con los partidos reales.</p>
+      <p class="pick-note">Marcadores de API-Sports. Se actualizan solos cada pocos minutos.</p>
     </div>
     <div id="v-picks" hidden>
       <div class="chips" id="pchips" role="group" aria-label="Filtrar por deporte" style="margin-top:12px"></div>
@@ -540,6 +539,13 @@ p{margin:0}
 </footer>
 
 <script>
+/* ---------- Configuración de producción (la define TI) ----------
+   hls:     URL https:// de la señal HLS propia (.m3u8). Si está vacía, se usa el reproductor de Kick.
+            Safari la reproduce directo; para Chrome/Firefox, incluir hls.js (window.Hls) en el servidor.
+   kick:    reproductor de respaldo mientras no haya HLS.
+   apiLive: ruta del servicio de marcadores en vivo. */
+const BETTV_CONFIG=Object.assign({hls:'',kick:'https://player.kick.com/bettvstreaming?autoplay=true&muted=true',apiLive:'/api/en-vivo'},window.BETTV_CONFIG||{});
+
 (function(){
 const LOGO='wordmark.png';
 const crest=id=>`https://media.api-sports.io/baseball/teams/${id}.png`;
@@ -735,7 +741,7 @@ function mountStage(host,p,opts){
 }
 
 /* ---------- Render de inicio ---------- */
-const crestHTML=t=>t.id?`<img class="crest" src="${crest(t.id)}" alt="" width="26" height="26" data-s="${t.s}">`:`<span class="crest crest-txt" aria-hidden="true">${t.s}</span>`;
+const crestHTML=t=>t.id?`<img class="crest" src="${crest(t.id)}" alt="" width="26" height="26" data-s="${esc(t.s)}">`:`<span class="crest crest-txt" aria-hidden="true">${esc(t.s)}</span>`;
 document.addEventListener('error',e=>{const el=e.target;if(el.tagName==='IMG'&&el.classList.contains('crest')){const s=document.createElement('span');s.className='crest crest-txt';s.textContent=el.dataset.s;el.replaceWith(s)}},true);
 
 let PICKS=[],pf='todos';
@@ -765,6 +771,26 @@ function card(p,i,big){
 }
 /* ---------- Noticias reales (news.json, se actualiza dos veces al día) ---------- */
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- Validación de datos externos (JSON y API) ----------
+   Todo lo que viene de news.json, picks.json, deportes.json, photos.json o /api/en-vivo
+   pasa por aquí antes de mostrarse: textos como texto (y luego esc()), números como números
+   en rango, y enlaces solo https:// o rutas locales de la propia web. */
+const safeUrl=u=>{const v=String(u==null?'':u).trim();if(!v)return '';if(/^https:\/\/[^\s"'<>]+$/i.test(v))return v;if(/^[a-z0-9_\-][a-z0-9_\-./]*$/i.test(v)&&!v.includes('..'))return v;return ''};
+const pnum=(v,lo,hi)=>{if(v==null||v==='')return null;const n=Number(v);return Number.isFinite(n)?Math.min(hi,Math.max(lo,n)):null};
+const pint=v=>{const n=Number(v);return Number.isInteger(n)&&n>0&&n<1e8?n:null};
+const str=(v,max=400)=>v==null?'':String(v).slice(0,max);
+const cleanTeam=t=>({n:str(t&&t.n,60),s:str(t&&t.s,4),id:pint(t&&t.id),p:pnum(t&&t.p,0,100)});
+const cleanPick=g=>({sport:str(g.sport,20),league:str(g.league,60),time:str(g.time,20),a:cleanTeam(g.a),b:cleanTeam(g.b),draw:pnum(g.draw,0,100)});
+const cleanNews=n=>({id:str(n.id,120),sport:str(n.sport,30),league:str(n.league,60),title:str(n.title,220),summary:str(n.summary,600),body:Array.isArray(n.body)?n.body.slice(0,20).map(x=>str(x,2000)):[],source:str(n.source,80),url:safeUrl(n.url),date:str(n.date,25),featured:n.featured===true,img:safeUrl(n.img),img_credit:str(n.img_credit,120)});
+const cleanPhotos=o=>{const r={};if(o&&typeof o==='object')for(const k of Object.keys(o).slice(0,30)){const l=Array.isArray(o[k])?o[k]:[];r[str(k,30)]=l.slice(0,20).map(x=>safeUrl(x&&x.src||x)).filter(Boolean)}return r};
+const cleanDep=d=>{const out={updated:str(d&&d.updated,40),date:str(d&&d.date,20),sports:{}};const sp=d&&d.sports&&typeof d.sports==='object'?d.sports:{};
+  for(const k of Object.keys(sp).slice(0,30)){const x=sp[k]||{};out.sports[str(k,30)]={
+    today:(Array.isArray(x.today)?x.today:[]).slice(0,40).map(g=>({league:str(g.league,60),time:str(g.time,20),a:str(g.a,60),b:str(g.b,60),pa:pnum(g.pa,0,100),pb:pnum(g.pb,0,100),draw:pnum(g.draw,0,100),total:g.total?{pick:str(g.total.pick,20),line:pnum(g.total.line,0,1000),src:str(g.total.src,80)}:null})),
+    results:(Array.isArray(x.results)?x.results:[]).slice(0,40).map(r=>({league:str(r.league,60),date:str(r.date,25),a:str(r.a,60),b:str(r.b,60),sa:pnum(r.sa,0,999),sb:pnum(r.sb,0,999),note:str(r.note,200)})),
+    facts:(Array.isArray(x.facts)?x.facts:[]).slice(0,20).map(f=>({t:str(f.t,500),src:str(f.src,80),url:safeUrl(f.url)}))}}
+  return out};
+const LIVE_ST=['on','fin','sched'];
+const cleanLive=x=>x&&LIVE_ST.includes(x.st)?{sp:str(x.sp,20),league:str(x.league,60),country:str(x.country,60),st:x.st,label:str(x.label,30),a:str(x.a,60),b:str(x.b,60),sa:pnum(x.sa,0,999),sb:pnum(x.sb,0,999),flash:''}:null;
 const SPORTS=['Fútbol','Béisbol','NFL','NBA','Tenis','Pádel','F1','Boxeo','Red Bull'];
 const SART={'Fútbol':['pitch',['#0f3fae','#58b4f1']],'Béisbol':['diamond',['#0a1a4a','#2a7fe0']],'NFL':['gridiron',['#0f3fae','#2a7fe0']],'NBA':['court',['#0a1a4a','#2a7fe0']],'F1':['track',['#071538','#0f3fae']],'Tenis':['court',['#0d2f8a','#58b4f1']],'Pádel':['court',['#123c9c','#58b4f1']],'Boxeo':['palco',['#0a1a4a','#0f3fae']],'Red Bull':['stars',['#0f3fae','#58b4f1']]};
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -803,8 +829,8 @@ document.getElementById('nchips').addEventListener('click',e=>{const b=e.target.
 const PHOTOS_SRC=window.PHOTOS_DATA?Promise.resolve(window.PHOTOS_DATA):fetch('photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
 const NEWS_SRC=window.NEWS_DATA?Promise.resolve(window.NEWS_DATA):fetch('news.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 Promise.all([NEWS_SRC,PHOTOS_SRC]).then(([d,ph])=>{
-  PHOTOS=(ph&&ph.photos)||{};
-  NEWS=(d.items||[]).filter(n=>n&&n.id&&n.title);
+  PHOTOS=cleanPhotos(ph&&ph.photos);
+  NEWS=(Array.isArray(d.items)?d.items:[]).filter(n=>n&&n.id&&n.title).slice(0,200).map(cleanNews);
   const t=new Date(d.updated);
   document.getElementById('news-upd').textContent=isNaN(t)?'Lo que está pasando en el mundo deportivo':'Actualizado el '+t.toLocaleDateString('es-VE',{day:'numeric',month:'long'})+' a las '+t.toLocaleTimeString('es-VE',{hour:'numeric',minute:'2-digit'})+' · Cada nota con su fuente';
   renderNews();renderHeads();newsReady=true;if(/^#deporte-/.test(location.hash))route();
@@ -850,26 +876,17 @@ function renderSport(name){
 document.getElementById('sport').addEventListener('click',e=>{const a=e.target.closest('[data-id]');if(a){e.preventDefault();openNews(a.dataset.id)}});
 document.getElementById('sport').addEventListener('keydown',e=>{const a=e.target.closest('[data-id]');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openNews(a.dataset.id)}});
 const DEP_SRC=window.DEP_DATA?Promise.resolve(window.DEP_DATA):fetch('deportes.json',{cache:'no-store'}).then(r=>r.ok?r.json():{sports:{}}).catch(()=>({sports:{}}));
-DEP_SRC.then(d=>{DEP=d&&d.sports?d:{sports:{}};depReady=true;renderScores();if(/^#deporte-/.test(location.hash))route();});
+DEP_SRC.then(d=>{DEP=cleanDep(d);depReady=true;renderScores();if(/^#deporte-/.test(location.hash))route();});
 
 document.getElementById('pchips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;pf=c.dataset.f;renderPicks()});
 
-/* ---------- En vivo (DEMOSTRACIÓN: marcadores simulados con los partidos de hoy) ---------- */
+/* ---------- En vivo (marcadores reales vía /api/en-vivo) ---------- */
 let LV=[],lf='all',liveT=null;
 const LGI={'LVBP':['Venezuela','linear-gradient(#f4c400 33%,#0033a0 33% 66%,#cf142b 66%)'],'LIDOM':['Rep. Dominicana','linear-gradient(90deg,#002d62 50%,#ce1126 50%)'],'LaLiga':['España','linear-gradient(#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%)'],'Premier League':['Inglaterra','linear-gradient(90deg,#fff 40%,#ce1124 40% 60%,#fff 60%)'],'Serie A':['Italia','linear-gradient(90deg,#009246 33%,#fff 33% 66%,#ce2b37 66%)'],'Bundesliga':['Alemania','linear-gradient(#000 33%,#dd0000 33% 66%,#ffce00 66%)'],'Ligue 1':['Francia','linear-gradient(90deg,#0055a4 33%,#fff 33% 66%,#ef4135 66%)']};
 const lgInfo=l=>{if(/Champions|Europa/.test(l))return['Europa','linear-gradient(#003399,#003399)'];if(/MLS/.test(l))return['EE. UU.','linear-gradient(#b22234 50%,#fff 50%)'];if(/FUTVE/.test(l))return LGI.LVBP;for(const k in LGI)if(String(l).indexOf(k)===0)return LGI[k];if(/NBA|NFL|MLB|MLS/.test(l))return['EE. UU.','linear-gradient(#b22234 50%,#fff 50%)'];return['Internacional','linear-gradient(#58b4f1,#0f3fae)']};
-function buildLive(){
-  const pat=['on','on','fin','on','sched','on','on','fin','sched','on'];
-  LV=PICKS.map((g,i)=>{
-    const r=k=>((i+1)*(k+7)*2654435761>>>0)%1000/1000;
-    const st=pat[i%pat.length],sp=g.sport;
-    const m={sp,league:g.league,time:g.time,a:g.a.n,b:g.b.n,st,sa:0,sb:0,flash:''};
-    if(sp==='beisbol'){m.inn=st==='fin'?9:1+Math.floor(r(1)*7);m.top=r(2)<.5;if(st!=='sched'){m.sa=Math.floor(r(3)*(m.inn*.9));m.sb=Math.floor(r(4)*(m.inn*.9));}if(st==='fin'&&m.sa===m.sb)m.sb++;}
-    else if(sp==='nba'||sp==='nfl'){m.q=st==='fin'?4:1+Math.floor(r(1)*3);m.clk=Math.floor(r(2)*700);if(st!=='sched'){const base=sp==='nba'?26:6;m.sa=Math.floor(m.q*base*(.8+r(3)*.4));m.sb=Math.floor(m.q*base*(.8+r(4)*.4));}if(st==='fin'&&m.sa===m.sb)m.sa+=sp==='nba'?2:3;}
-    else{m.min=st==='fin'?90:5+Math.floor(r(1)*80);if(st!=='sched'){m.sa=Math.floor(r(3)*2.6*m.min/90);m.sb=Math.floor(r(4)*2.6*m.min/90);}}
-    return m;
-  });
-}
+/* En producción no hay simulación: la lista se llena solo con /api/en-vivo. */
+let LIVE_MSG='Cargando marcadores…';
+function buildLive(){LV=[]}
 function stTxt(m){
   if(m.label!=null)return esc(m.label);
   if(m.st==='fin')return 'Final';
@@ -882,11 +899,11 @@ function renderLive(){
   const box=document.getElementById('lboard');if(!box)return;
   const n={all:LV.length,on:LV.filter(m=>m.st==='on').length,fin:LV.filter(m=>m.st==='fin').length,sched:LV.filter(m=>m.st==='sched').length};
   document.getElementById('live-n').textContent=n.on||'';
-  document.getElementById('lfil').innerHTML=[['all','Todos'],['on','En vivo'],['fin','Finalizados'],['sched','Programados']].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k===lf}">${t} (${n[k]})</button>`).join('')+(REAL?'':'<span class="sim">Demo · simulación</span>');
+  document.getElementById('lfil').innerHTML=[['all','Todos'],['on','En vivo'],['fin','Finalizados'],['sched','Programados']].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k===lf}">${t} (${n[k]})</button>`).join('');
   const l=LV.filter(m=>lf==='all'||m.st===lf);
-  if(!l.length){box.innerHTML='<p class="empty2">No hay partidos en esta lista ahora mismo.</p>';return}
+  if(!l.length){box.innerHTML=`<p class="empty2">${esc(LIVE_MSG)}</p>`;hsArrows();return}
   const ord={on:0,sched:1,fin:2};
-  box.innerHTML=[...l].sort((x,y)=>ord[x.st]-ord[y.st]).map(m=>{const [c,fl]=lgInfo(m.league);const wa=m.st==='fin'&&m.sa>m.sb,wb=m.st==='fin'&&m.sb>m.sa;const sc=v=>m.st==='sched'?'-':esc(v);return `<div class="lc ${m.st}${m.flash?' fl2':''}" title="${esc(c)}: ${esc(m.league)}"><div class="lc-h"><span class="fl" style="background:${fl}"></span><span class="lg-n">${esc(m.league)}</span><span class="st">${stTxt(m)}</span></div><div class="r${wa?' w':''}"><span>${esc(m.a)}</span><b>${sc(m.sa)}</b></div><div class="r${wb?' w':''}"><span>${esc(m.b)}</span><b>${sc(m.sb)}</b></div></div>`}).join('');
+  box.innerHTML=[...l].sort((x,y)=>ord[x.st]-ord[y.st]).map(m=>{const [c,fl]=lgInfo(m.league);const wa=m.st==='fin'&&m.sa>m.sb,wb=m.st==='fin'&&m.sb>m.sa;const sc=v=>m.st==='sched'||v==null?'-':esc(v);return `<div class="lc ${m.st}${m.flash?' fl2':''}" title="${esc(c)}: ${esc(m.league)}"><div class="lc-h"><span class="fl" style="background:${fl}"></span><span class="lg-n">${esc(m.league)}</span><span class="st">${stTxt(m)}</span></div><div class="r${wa?' w':''}"><span>${esc(m.a)}</span><b>${sc(m.sa)}</b></div><div class="r${wb?' w':''}"><span>${esc(m.b)}</span><b>${sc(m.sb)}</b></div></div>`}).join('');
   hsArrows();
   LV.forEach(m=>m.flash='');
 }
@@ -898,45 +915,27 @@ function hsArrows(){
 document.addEventListener('click',e=>{const t=e.target.closest('.hs-btn');if(!t)return;const b=t.parentElement.querySelector('.lboard');b.scrollBy({left:+t.dataset.dir*Math.max(220,b.clientWidth*.8),behavior:reduce?'auto':'smooth'})});
 document.getElementById('lboard').addEventListener('scroll',()=>hsArrows(),{passive:true});
 addEventListener('resize',()=>hsArrows());
-function tickLive(){
-  LV.forEach(m=>{
-    if(m.st!=='on')return;
-    if(m.sp==='beisbol'){
-      if(Math.random()<.22){Math.random()<.5?m.sa++:m.sb++;m.flash=1}
-      if(Math.random()<.35){if(m.top)m.top=false;else{m.top=true;m.inn++;if(m.inn>9){m.inn=9;if(m.sa!==m.sb)m.st='fin';}}}
-    }else if(m.sp==='nba'||m.sp==='nfl'){
-      m.clk-=20+Math.floor(Math.random()*40);
-      if(m.sp==='nba'){if(Math.random()<.8){const pts=Math.random()<.35?3:2;Math.random()<.5?m.sa+=pts:m.sb+=pts;m.flash=1}}
-      else if(Math.random()<.15){const pts=Math.random()<.6?7:3;Math.random()<.5?m.sa+=pts:m.sb+=pts;m.flash=1}
-      if(m.clk<=0){if(m.q>=4){if(m.sa!==m.sb)m.st='fin';else m.clk=300}else{m.q++;m.clk=720}}
-    }else{
-      m.min++;if(Math.random()<.06){Math.random()<.5?m.sa++:m.sb++;m.flash=1}
-      if(m.min>=90){m.st='fin';m.min=90}
-    }
-  });
-  renderLive();
-}
 let REAL=false;
 function loadReal(){
-  fetch('/api/en-vivo',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
-    if(!d||d.error||!Array.isArray(d.items))return;
-    REAL=true;if(liveT){clearInterval(liveT);liveT=null}
-    LV=d.items.map(x=>({sp:x.sp,league:x.league,country:x.country,st:x.st,label:x.label,a:x.a,b:x.b,sa:x.sa==null?0:x.sa,sb:x.sb==null?0:x.sb,flash:''}));
-    const sim=document.querySelector('#v-live .pick-note');if(sim)sim.textContent='Marcadores de API-Sports. Se actualizan solos cada pocos minutos.';
-    document.body.classList.add('live-real');renderLive();
-  }).catch(()=>{});
+  fetch(BETTV_CONFIG.apiLive,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+    if(!d||d.error||!Array.isArray(d.items)){if(!REAL){LIVE_MSG='Marcadores en vivo no disponibles en este momento.';renderLive()}return}
+    REAL=true;
+    LV=d.items.slice(0,200).map(cleanLive).filter(Boolean);
+    LIVE_MSG='No hay partidos en esta lista ahora mismo.';renderLive();
+  }).catch(()=>{if(!REAL){LIVE_MSG='Marcadores en vivo no disponibles en este momento.';renderLive()}});
 }
 document.getElementById('lfil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lf=b.dataset.f;renderLive()});
 document.querySelector('.ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',x===b));const live=b.dataset.v==='live';document.getElementById('v-live').hidden=!live;document.getElementById('v-picks').hidden=live});
 
 const PICKS_SRC=window.PICKS_DATA?Promise.resolve(window.PICKS_DATA):fetch('picks.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 PICKS_SRC.then(d=>{
-  PICKS=(d.items||[]).filter(g=>g&&g.a&&g.b);
+  PICKS=(Array.isArray(d.items)?d.items:[]).filter(g=>g&&g.a&&g.b).slice(0,60).map(cleanPick);
   const q=String(d.date||'').split('-').map(Number);
   if(q[2]){const dt=new Date(q[0],q[1]-1,q[2]);const t=dt.toLocaleDateString('es-VE',{weekday:'long',day:'numeric',month:'long'});document.getElementById('picks-date').textContent=t.charAt(0).toUpperCase()+t.slice(1)+' · Hora de Venezuela';}
-  document.getElementById('pick-note').textContent='Porcentaje de probabilidad calculado a partir de las cuotas del día'+(d.sources&&d.sources.length?' ('+d.sources.join(', ')+')':'')+'. Análisis deportivo, no garantiza resultados.';
-  renderPicks();buildLive();renderLive();if(!liveT&&!reduce)liveT=setInterval(tickLive,5000);loadReal();setInterval(loadReal,60000);
-}).catch(()=>{PICKS=[];renderPicks();buildLive();renderLive()});
+  document.getElementById('pick-note').textContent='Porcentaje de probabilidad calculado a partir de las cuotas del día'+(Array.isArray(d.sources)&&d.sources.length?' ('+d.sources.slice(0,6).map(x=>str(x,60)).join(', ')+')':'')+'. Análisis deportivo, no garantiza resultados.';
+  renderPicks();
+}).catch(()=>{PICKS=[];renderPicks()});
+buildLive();renderLive();loadReal();setInterval(loadReal,60000);
 
 let homeStage=null;
 function mountHome(){
@@ -944,18 +943,34 @@ function mountHome(){
   const sync=()=>document.documentElement.style.setProperty('--stage-h',homeStage.offsetHeight+'px');
   sync();new ResizeObserver(sync).observe(homeStage);
 
-  /* Señal real del canal de Kick. La animación queda como respaldo. */
-  const KICK='https://player.kick.com/bettvstreaming?autoplay=true&muted=true';
-  const frame=document.createElement('iframe');
-  frame.className='kick';frame.title='Señal en vivo de BET TV';
-  frame.allow='autoplay; fullscreen; picture-in-picture';frame.allowFullscreen=true;
+  /* Señal real: HLS propia si está configurada; si no, el reproductor de Kick. La animación queda como respaldo. */
+  const HLS=/^https:\/\//i.test(BETTV_CONFIG.hls||'')?BETTV_CONFIG.hls:'';
+  const KICK=/^https:\/\//i.test(BETTV_CONFIG.kick||'')?BETTV_CONFIG.kick:'';
+  let frame;
+  if(HLS){
+    frame=document.createElement('video');
+    frame.className='kick';frame.muted=true;frame.autoplay=true;frame.playsInline=true;frame.controls=true;
+    frame.setAttribute('aria-label','Señal en vivo de BET TV');
+  }else{
+    frame=document.createElement('iframe');
+    frame.className='kick';frame.title='Señal en vivo de BET TV';
+    frame.allow='autoplay; fullscreen; picture-in-picture';frame.allowFullscreen=true;
+  }
   homeStage.append(frame);
   const real=document.getElementById('sig-real'),demo=document.getElementById('sig-demo');
+  let hlsPlayer=null;
   const use=on=>{
     real.setAttribute('aria-pressed',on);demo.setAttribute('aria-pressed',!on);
     frame.hidden=!on;
-    const src=on?KICK:'about:blank';
-    if(frame.src!==src)frame.src=src;
+    if(HLS){
+      if(!on){frame.pause();return}
+      if(frame.canPlayType('application/vnd.apple.mpegurl')){if(frame.src!==HLS)frame.src=HLS}
+      else if(window.Hls&&window.Hls.isSupported()){if(!hlsPlayer){hlsPlayer=new window.Hls();hlsPlayer.loadSource(HLS);hlsPlayer.attachMedia(frame)}}
+      frame.play().catch(()=>{});
+    }else{
+      const src=on&&KICK?KICK:'about:blank';
+      if(frame.src!==src)frame.src=src;
+    }
   };
   real.onclick=()=>use(true);demo.onclick=()=>use(false);
   /* Dentro del visor de Claude los reproductores externos están bloqueados: ahí arranca con la animación. */

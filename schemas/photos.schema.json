@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "photos.json — Fotos fijas por deporte",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "photos"
+  ],
+  "properties": {
+    "photos": {
+      "type": "object",
+      "maxProperties": 30,
+      "additionalProperties": {
+        "type": "array",
+        "maxItems": 20,
+        "items": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^[a-zA-Z0-9_\\-][a-zA-Z0-9_\\-./]*$"
+            },
+            {
+              "type": "object",
+              "additionalProperties": true,
+              "required": [
+                "src"
+              ],
+              "properties": {
+                "src": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "pattern": "^[a-zA-Z0-9_\\-][a-zA-Z0-9_\\-./]*$"
+                },
+                "credit": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

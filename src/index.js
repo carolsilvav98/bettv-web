@@ -106,12 +106,14 @@ async function buildLive(env) {
 }
 
 async function enVivo(request, env, ctx) {
-  const headers = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' };
+  const headers = { 'content-type': 'application/json; charset=utf-8', ...corsHeaders(request, env), ...SECURITY_HEADERS };
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('{"error":"metodo-no-permitido"}', { status: 405, headers: { ...headers, allow: 'GET, HEAD, OPTIONS' } });
   if (!env.APISPORTS_KEY) return new Response(JSON.stringify({ error: 'sin-clave' }), { status: 503, headers });
   const ttl = Math.max(30, parseInt(env.LIVE_TTL || '900', 10));
   const cache = caches.default, key = new Request(new URL('/api/en-vivo?v=4', request.url).toString());
   const hit = await cache.match(key);
-  if (hit) return hit;
+  if (hit) return new Response(hit.body, { status: hit.status, headers: { ...headers, 'cache-control': hit.headers.get('cache-control') || 'no-store' } });
   let body;
   try { body = await buildLive(env); } catch (e) { body = { error: String(e.message || e) }; }
   // Si la API falló (por ejemplo 429), se guarda solo 2 minutos para reintentar pronto
@@ -122,6 +124,30 @@ async function enVivo(request, env, ctx) {
   if (!body.error) ctx.waitUntil(cache.put(key, resp.clone()));
   return resp;
 }
+
+// ---------- Seguridad ----------
+// CORS: solo los dominios de ALLOWED_ORIGINS (separados por coma) pueden leer /api/en-vivo
+// desde otra web. La propia página lo usa desde su mismo dominio, así que no necesita CORS.
+const DEFAULT_ORIGINS = 'https://bettvstreaming.com,https://www.bettvstreaming.com';
+function corsHeaders(request, env) {
+  const allowed = String(env.ALLOWED_ORIGINS || DEFAULT_ORIGINS).split(',').map(s => s.trim()).filter(Boolean);
+  const origin = request.headers.get('origin');
+  const h = { vary: 'Origin' };
+  if (origin && allowed.includes(origin)) {
+    h['access-control-allow-origin'] = origin;
+    h['access-control-allow-methods'] = 'GET, HEAD, OPTIONS';
+    h['access-control-max-age'] = '86400';
+  }
+  return h;
+}
+// Cabeceras de seguridad para la API (las de la página van en el archivo _headers).
+const SECURITY_HEADERS = {
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'strict-transport-security': 'max-age=31536000; includeSubDomains',
+  'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+  'x-frame-options': 'DENY',
+};
 
 export default {
   async fetch(request, env, ctx) {

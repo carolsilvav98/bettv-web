@@ -7,3 +7,11 @@ node_modules
 .wrangler
 src
 src/**
+schemas
+schemas/**
+scripts
+scripts/**
+docs
+docs/**
+.github
+.github/**
